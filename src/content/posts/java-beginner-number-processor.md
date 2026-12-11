@@ -489,19 +489,19 @@ void main() {
 
     printArray(stackResult);
 
-    if (isChinese) {
-        System.out.println("工作完成！");
-        System.out.println("=======================");
-        sleep(500);
-        System.out.println("tips:本示范来自blog.meowhead.cn，建议jdk版本24，盗文章死马。");
-        System.out.println("微信公众号：绪方小原");
-    } else {
-        System.out.println("Work completed!");
-        System.out.println("=======================");
-        sleep(500);
-        System.out.println("tips: This demo is from blog.meowhead.cn, recommended JDK version 24.");
-        System.out.println("WeChat public account: 绪方小原");
-    }
+	if (isChinese) {
+		System.out.println("工作完成！");
+		System.out.println("=======================");
+		sleep(500);
+		System.out.println("tips:本示范来自66882233.xyz，建议jdk版本24，盗文章死马。");
+		System.out.println("微信公众号：绪方小原");
+	} else {
+		System.out.println("Work completed!");
+		System.out.println("=======================");
+		sleep(500);
+		System.out.println("tips: This demo is from 66882233.xyz, recommended JDK version 24.");
+		System.out.println("WeChat public account: 绪方小原");
+	}
 }
 ```
 ## 学习建议
@@ -554,6 +554,6 @@ void main() {
 [9,8,7,6,4,3,2,1,0]
 工作完成！
 =======================
-tips:本示范来自blog.meowhead.cn，建议jdk版本24，盗文章死马。
+tips:本示范来自66882233.xyz，建议jdk版本24，盗文章死马。
 微信公众号：绪方小原
 ```

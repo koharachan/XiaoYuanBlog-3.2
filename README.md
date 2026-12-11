@@ -2,7 +2,7 @@
 
 一个以 Astro 构建的轻量个人博客，内容包括博客与服务器折腾、AI 实验、手机刷机、网络与日常记录。
 
-- **站点**: [blog.meowhead.cn](https://blog.meowhead.cn)
+- **站点**: [66882233.xyz](https://66882233.xyz)
 - **构建**: Astro 6 + TypeScript
 - **部署**: 静态输出，可部署到 EdgeOne Pages、GitHub Pages、Nginx 等
 - **许可**: [MIT](LICENSE)

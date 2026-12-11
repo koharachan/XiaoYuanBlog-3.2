@@ -5,7 +5,7 @@
 export const site = {
 	title: "小原blog",
 	tagline: "万物可爱QwQ",
-	url: "https://blog.meowhead.cn",
+	url: "https://66882233.xyz",
 	description:
 		"小原酱的个人博客：服务器运维、模型训练与部署、网站折腾记录，以及一些生活随笔。",
 	keywords: ["小原酱", "小原blog", "ogata kohara", "技术博客", "AI", "运维", "折腾"],

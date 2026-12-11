@@ -10,7 +10,7 @@ description: "交换友链的方法和要求：本站信息、申请格式，以
 ```yaml
 站点名称: 小原blog
 站点描述: 记录博客搭建、服务器运维、AI 实验与日常观察
-站点链接: https://blog.meowhead.cn
+站点链接: https://66882233.xyz
 头像链接: https://pan.qzyun.net/f/zVviw/%E5%A4%B4%E5%83%8F.jpg
 ```
 
