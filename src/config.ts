@@ -14,8 +14,8 @@ export const site = {
 	startDate: "2023-01-01",
 	/** 每页文章数 */
 	postsPerPage: 10,
-	/** 默认主题：neon（夜间玻璃）或 cloud（日间玻璃），背景都是原来的雨夜壁纸 */
-	defaultTheme: "neon" as "neon" | "cloud",
+	/** 默认主题：cloud（日间：白纸黑字）或 neon（夜间：黑底白字），两套都是瑞士网格 + 新野兽派 */
+	defaultTheme: "cloud" as "neon" | "cloud",
 	/** 文章超过多少天未更新时显示“可能过时”提示 */
 	outdatedDays: 180,
 };

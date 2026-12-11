@@ -9,12 +9,16 @@ interface Props {
 	index?: number;
 	/** 首屏卡片的封面不懒加载，避免 LCP 变慢 */
 	eager?: boolean;
+	/** 全站序号（跨分页连续），用于瑞士风格的编号 */
+	num?: number;
 }
-const { post, index = 0, eager = false } = Astro.props;
+const { post, index = 0, eager = false, num } = Astro.props;
+const no = String(num ?? index + 1).padStart(2, "0");
 const summary = post.description || excerpt(post.entry.body || "");
 ---
 <Glass class:list={["card card--glow post-card reveal", { "post-card--cover": !!post.image }]} style={`--i:${index}`} role="article">
-	<div>
+	<span class="post-card__no" aria-hidden="true">{no}</span>
+	<div class="post-card__main">
 		{post.pinned && <span class="pin"><Icon name="pin" size={12} />置顶</span>}
 		<h2><a href={post.url}>{post.title}</a></h2>
 		<Meta post={post} />

@@ -54,16 +54,16 @@ if (document.documentMode && !/[?&]modern=1/.test(location.search)) {
 })();
 </script>
 <style is:inline>
-	/* Paint a solid card before the bundle loads, so text never sits on the photo. */
-	lg-panel { background: #121820; color: #f6f1e8; }
-	html[data-theme="cloud"] lg-panel { background: #fffaf4; color: #2a2118; }
+	/* Paint the right paper before the bundle loads, so the theme never flashes. */
+	html { background: #0b0b0b; color: #f5f3ee; }
+	html[data-theme="cloud"] { background: #f5f3ee; color: #0b0b0b; }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <meta name="author" content={author.name} />
 <meta name="keywords" content={site.keywords.join(", ")} />
-<meta name="theme-color" content={defaultTheme === "cloud" ? "#f3ece3" : "#121820"} />
+<meta name="theme-color" content={defaultTheme === "cloud" ? "#f5f3ee" : "#0b0b0b"} />
 <meta name="generator" content={Astro.generator} />
 {noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
@@ -83,7 +83,7 @@ if (document.documentMode && !/[?&]modern=1/.test(location.search)) {
 <slot name="head" />
 <script is:inline define:vars={{ cfg: { ga: analytics.googleAnalyticsId, clarity: analytics.microsoftClarityId, adsense: analytics.adsenseClient } }}>window.__xy = cfg;</script>
 </head>
-<body data-lg-backdrop=".bg__photo">
+<body>
 <Background />
 <a class="sr-only" href="#main">跳到正文</a>
 <Nav />

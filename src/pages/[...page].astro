@@ -23,19 +23,21 @@ const isFirst = page.currentPage === 1;
 <Base title={isFirst ? undefined : `第 ${page.currentPage} 页`} iePath={isFirst ? "/ie/" : `/ie/${page.currentPage}/`}>
 	{isFirst && (
 		<Glass quiet class="card intro reveal" variant="reading">
+			<p class="intro__eyebrow"><span>Vol. 3.2</span><span>Personal Blog</span><span>{site.url.replace(/^https?:\/\//, "")}</span></p>
 			<h1>{site.title}</h1>
 			<p class="intro__tag">{site.tagline}</p>
-			<p>{site.description}</p>
+			<p class="intro__desc">{site.description}</p>
 			<ul class="intro__stats">
-				<li><b>{posts.length}</b>篇文章</li>
-				<li><b>{tags.length}</b>个标签</li>
-				<li>开站 <b>{days}</b> 天</li>
+				<li><b>{posts.length}</b><span>篇文章</span></li>
+				<li><b>{tags.length}</b><span>个标签</span></li>
+				<li><b>{days}</b><span>开站天数</span></li>
 			</ul>
 		</Glass>
 	)}
 	<div class="layout">
-		<section class="posts" aria-label="文章列表">
-			{page.data.map((post, i) => (<PostCard post={post} index={i} eager={i < 2} />))}
+		<section class="posts" aria-labelledby="posts-title">
+			<h2 class="section-head" id="posts-title"><span class="section-head__no">01</span>{isFirst ? "最新文章" : `文章 · 第 ${page.currentPage} 页`}<small>{page.start + 1}–{page.end + 1} / {page.total}</small></h2>
+			{page.data.map((post, i) => (<PostCard post={post} index={i} num={page.start + i + 1} eager={i < 2} />))}
 			<Pagination current={page.currentPage} total={page.lastPage} href={(n) => (n === 1 ? "/" : `/${n}/`)} />
 		</section>
 		<aside class="side">

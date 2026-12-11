@@ -1,9 +1,8 @@
 /**
  * 全站唯一的客户端脚本：主题切换、导航抽屉、搜索、代码复制、图片灯箱、
  * 目录高亮、回到顶部、懒加载评论与统计。所有功能都是渐进增强，没有 JS 页面也完整可读。
- * 液态玻璃透镜来自 liquidglass.dev（src/vendor/liquid-glass），在自定义元素升级时挂上。
+ * 视觉为瑞士国际主义 + 新野兽派：纯 CSS 的粗边框与硬投影，不再加载液态玻璃脚本。
  */
-import "../vendor/liquid-glass/components.js";
 
 type Theme = "neon" | "cloud";
 const html = document.documentElement;
@@ -33,7 +32,7 @@ function setTheme(t: Theme) {
 	);
 	$("meta[name=theme-color]")?.setAttribute(
 		"content",
-		t === "cloud" ? "#f3ece3" : "#121820",
+		t === "cloud" ? "#f5f3ee" : "#0b0b0b",
 	);
 	syncGiscusTheme();
 }
@@ -104,10 +103,10 @@ document.addEventListener("keydown", (e) => {
 	setDrawer(false);
 });
 
-/* ---------- liquid glass: pointer light on the lens, press on small controls ---------- */
-const GLARE = "lg-panel.card--glow";
+/* ---------- press feedback: controls sink into their hard shadow ---------- */
+const GLARE = ".card--glow";
 const SQUISH =
-	".ibtn, .btn, .chip, .nav__links a, .menu__item, .drawer a, .termlist a, .pager a, .social a, .timeline li a, .toc a, .search__close, .totop, lg-panel.card--glow";
+	".ibtn, .btn, .chip, .nav__links a, .menu__item, .drawer a, .termlist a, .pager a, .social a, .timeline li a, .toc a, .search__close, .totop, .card--glow";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lit: HTMLElement[] = [];
 let down: HTMLElement[] = [];
