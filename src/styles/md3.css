@@ -496,3 +496,19 @@
 [data-theme="md3"] .intro__tag {
 	margin-top: 1.5rem;
 }
+[data-theme="md3"] .copy-btn {
+	top: 0.4rem;
+	right: 0.4rem;
+}
+[data-theme="md3"] .copy-btn.fail {
+	background: var(--md-error, #b3261e);
+	color: #fff;
+}
+[data-theme="md3"] .copy-status {
+	top: 3rem;
+	right: 0.4rem;
+	border: 0;
+	border-radius: var(--md-r-xs);
+	background: var(--md-inverse-surface, #322f35);
+	color: var(--md-inverse-on-surface, #f5eff7);
+}
