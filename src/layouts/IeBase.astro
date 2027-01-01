@@ -14,6 +14,7 @@ const modernPath = Astro.props.modernPath ?? Astro.url.pathname.replace(/^\/ie/,
 const path = Astro.url.pathname;
 const isCurrent = (url: string) => (url === "/" ? path === "/ie/" || /^\/ie\/\d+\/$/.test(path) : path.startsWith(`/ie${url}`));
 const year = new Date().getFullYear();
+const address = new URL(path, site.url).href;
 ---
 <!doctype html>
 <html lang={site.lang}>
@@ -29,7 +30,30 @@ const year = new Date().getFullYear();
 <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
 </head>
 <body>
-<div class="ie-notice"><div class="wrap">经典版（兼容 IE / 老旧浏览器）。<a href={`${modernPath}?modern=1`}>切换到完整版 &raquo;</a></div></div>
+<div class="iewin">
+<div class="iewin-title">
+	<span class="iewin-ico">e</span>
+	<span class="iewin-name">{fullTitle} - Microsoft Internet Explorer</span>
+	<span class="iewin-btns"><a class="wb" href={`${modernPath}?modern=1`} title="最小化（切换到完整版）">_</a><span class="wb" title="还原">&#9633;</span><a class="wb wb-x" href={`${modernPath}?modern=1`} title="关闭（切换到完整版）">&times;</a></span>
+</div>
+<div class="iewin-menu">
+	<span><u>文</u>件(F)</span><span><u>编</u>辑(E)</span><a href={`${modernPath}?modern=1`}><u>查</u>看(V)</a><a href="/ie/friends/"><u>收</u>藏(A)</a><a href="/rss.xml"><u>工</u>具(T)</a><a href="/ie/about/"><u>帮</u>助(H)</a>
+</div>
+<div class="iewin-tools">
+	<a class="tb" href="javascript:history.back()"><span class="tb-i tb-back">&#9664;</span>后退</a><a class="tb tb-s" href="javascript:history.forward()"><span class="tb-i tb-fwd">&#9654;</span></a>
+	<span class="tb-sep"></span>
+	<a class="tb tb-s" href="javascript:location.reload()" title="刷新"><span class="tb-i">&#8635;</span></a><a class="tb tb-s" href="/ie/" title="主页"><span class="tb-i">&#8962;</span></a>
+	<span class="tb-sep"></span>
+	<a class="tb" href="/ie/archive/"><span class="tb-i">&#9733;</span>归档</a><a class="tb" href="/ie/guestbook/"><span class="tb-i">&#9993;</span>留言</a>
+</div>
+<div class="iewin-addr">
+	<span class="al"><u>地</u>址(D)</span>
+	<span class="af"><span class="af-ico">e</span>{address}</span>
+	<a class="go" href={path}><span class="go-i">&#10140;</span>转到</a>
+	<span class="al al-links">链接 &raquo;</span>
+</div>
+<div class="iewin-view">
+<div class="ie-notice"><div class="wrap"><span class="ib-i">i</span>为了兼容 IE 和老旧浏览器，本站正以经典版显示。单击此处<a href={`${modernPath}?modern=1`}>切换到完整版</a>。</div></div>
 <header class="ie-header">
 	<div class="wrap">
 		<a class="ie-brand" href="/ie/">{site.title}<small>{site.tagline}</small></a>
@@ -42,10 +66,14 @@ const year = new Date().getFullYear();
 <footer class="ie-footer">
 	<div class="wrap">
 		{footerLinks.length > 0 && (
-			<div class="flinks">{footerLinks.map((l) => (<a href={l.url} target="_blank" rel="noopener">{l.name}</a>))}</div>
+			<div class="flinks">友情链接：{footerLinks.map((l) => (<a href={l.url} target="_blank" rel="noopener">{l.name}</a>))}</div>
 		)}
-		<div>&copy; {year} {author.name} · <a href="/rss.xml">RSS</a> · <a href={`${modernPath}?modern=1`}>完整版</a></div>
+		<div>Copyright &copy; {year} {author.name}. All Rights Reserved. · <a href="/rss.xml">RSS</a> · <a href={`${modernPath}?modern=1`}>完整版</a></div>
+		<div class="best">建议使用 IE 6.0 以上版本，1024&times;768 分辨率浏览本站</div>
 	</div>
 </footer>
+</div>
+<div class="iewin-status"><span class="st-main"><span class="st-i">e</span>完毕</span><span class="st-zone"><span class="st-globe">&#9679;</span>Internet</span></div>
+</div>
 </body>
 </html>
