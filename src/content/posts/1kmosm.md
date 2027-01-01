@@ -5,8 +5,8 @@ updated: 2026-08-19
 draft: false
 description: "从Overpass API下载全球11个城市市中心1km²的完整OSM数据，建立6维度评分体系量化对比，逐步引入水域修正、3D建筑、室内道路、军事区域扣除、城市能级修正，最终发现韶关的映射效率超过1.0——画得已经超出了这个四线城市的应有水准"
 image: ""
-tags: ["OSM", "OpenStreetMap", "韶关", "数据可视化", "城市分析", "实践记录"]
-category: 外版
+tags: ["OpenStreetMap", "韶关", "实践记录"]
+category: "折腾与开发"
 comment: true
 ---
 # 拿1km² OSM数据对比全球11城，韶关到底画得怎么样：一次城市测绘质量的量化分析

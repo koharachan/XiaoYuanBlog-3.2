@@ -1,0 +1,26 @@
+---
+import { getSeries, type Post, seriesUrl } from "@/lib/posts";
+
+interface Props {
+	post: Post;
+}
+const { post } = Astro.props;
+const list = await getSeries(post.series);
+const idx = list.findIndex((p) => p.slug === post.slug);
+---
+{list.length > 1 && (
+	<nav class="series" aria-label={`系列：${post.series}`}>
+		<p class="series__head">系列<a href={seriesUrl(post.series)}>「{post.series}」</a>· 第 {idx + 1} / {list.length} 篇</p>
+		<ol class="series__list">
+			{list.map((p) => (
+				<li>
+					{p.slug === post.slug ? (
+						<span aria-current="page">{p.title}</span>
+					) : (
+						<a href={p.url}>{p.title}</a>
+					)}
+				</li>
+			))}
+		</ol>
+	</nav>
+)}

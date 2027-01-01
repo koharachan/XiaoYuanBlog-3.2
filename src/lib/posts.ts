@@ -14,6 +14,8 @@ export interface Post {
 	tags: string[];
 	category: string;
 	pinned: boolean;
+	unlisted: boolean;
+	series: string;
 	image: string;
 	imageSize: { width: number; height: number } | null;
 	words: number;
@@ -46,6 +48,8 @@ async function load(): Promise<Post[]> {
 			tags: (entry.data.tags || []).map((t) => t.trim()).filter(Boolean),
 			category: (entry.data.category || "").trim(),
 			pinned: !!entry.data.pinned,
+			unlisted: !!entry.data.unlisted,
+			series: (entry.data.series || "").trim(),
 			image,
 			imageSize: image.startsWith("/") ? publicImageSize(image) : null,
 			words,
@@ -89,6 +93,53 @@ export interface Term {
 	name: string;
 	count: number;
 	url: string;
+}
+
+/** 首页列表用：去掉 unlisted（原「内版」）文章 */
+export async function getListedPosts(): Promise<Post[]> {
+	return (await getPosts()).filter((p) => !p.unlisted);
+}
+
+/** 同一系列的文章，按发布时间正序 */
+export async function getSeries(name: string): Promise<Post[]> {
+	if (!name) return [];
+	return (await getPosts())
+		.filter((p) => p.series === name)
+		.sort((a, b) => a.published.getTime() - b.published.getTime());
+}
+
+export const seriesUrl = (name: string) => `/series/${encodeURIComponent(name)}/`;
+
+/** 所有系列（至少 2 篇），按最近一篇的时间倒序 */
+export async function getAllSeries(): Promise<{ name: string; url: string; posts: Post[] }[]> {
+	const map = new Map<string, Post[]>();
+	for (const p of await getPosts()) if (p.series) map.set(p.series, [...(map.get(p.series) || []), p]);
+	return [...map.entries()]
+		.filter(([, ps]) => ps.length > 1)
+		.map(([name, ps]) => ({
+			name,
+			url: seriesUrl(name),
+			posts: ps.sort((a, b) => a.published.getTime() - b.published.getTime()),
+		}))
+		.sort((a, b) => b.posts.at(-1)!.published.getTime() - a.posts.at(-1)!.published.getTime());
+}
+
+/** 相关文章：按共同标签数打分（泛标签权重低），同分类加分，同系列排除（系列导航已经列出） */
+const GENERIC_TAGS = new Set(["实践记录", "教程", "踩坑记录", "日常", "笑话", "闲的没事干", "更新"]);
+export async function getRelated(post: Post, n = 3): Promise<Post[]> {
+	const all = (await getPosts()).filter(
+		(p) => p.slug !== post.slug && !p.unlisted && !(post.series && p.series === post.series),
+	);
+	const scored = all
+		.map((p) => {
+			let s = 0;
+			for (const t of p.tags) if (post.tags.includes(t)) s += GENERIC_TAGS.has(t) ? 0.5 : 2;
+			if (post.category && p.category === post.category) s += 1;
+			return { p, s };
+		})
+		.filter((x) => x.s >= 2)
+		.sort((a, b) => b.s - a.s || b.p.published.getTime() - a.p.published.getTime());
+	return scored.slice(0, n).map((x) => x.p);
 }
 
 export async function getTags(): Promise<Term[]> {

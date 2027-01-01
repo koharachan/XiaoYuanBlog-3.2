@@ -4,10 +4,10 @@ import IePostItem from "@/components/ie/IePostItem.astro";
 import IeSidebar from "@/components/ie/IeSidebar.astro";
 import { site } from "@/config";
 import IeBase from "@/layouts/IeBase.astro";
-import { getPosts } from "@/lib/posts";
+import { getListedPosts, getPosts } from "@/lib/posts";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const posts = await getPosts();
+	const posts = await getListedPosts();
 	return paginate(posts, { pageSize: site.postsPerPage });
 }) satisfies GetStaticPaths;
 

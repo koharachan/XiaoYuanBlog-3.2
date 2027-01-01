@@ -3,10 +3,10 @@ title: 网站大更新
 published: 2025-01-05
 updated: 2025-01-05
 draft: false
-description: 
+description: "2025 年初的一次网站大更新：页脚挂上 ICP 备案、增加多个访问域名，以及关于备案、速度和 CDN 的 QA（这些域名现已废弃）。"
 image: /upload/image.jpg
-tags: ["更新"]
-category: 外版
+tags: ["更新", "网站"]
+category: "站点日志"
 comment: true
 ---
 

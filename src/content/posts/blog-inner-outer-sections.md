@@ -3,10 +3,10 @@ title: blog实行内外分版
 published: 2026-01-01
 updated: 2026-01-01
 draft: false
-description: 
+description: "为什么要把博客分成内版和外版：内版文章不出现在首页列表，但可以通过链接和标签进入，用来降低敏感内容带来的风险。"
 image: /upload/screenshot-2026-01-01-232855.jpg
 tags: ["更新"]
-category: 外版
+category: "站点日志"
 comment: true
 ---
 

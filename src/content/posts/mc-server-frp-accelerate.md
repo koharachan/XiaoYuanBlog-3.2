@@ -5,8 +5,8 @@ updated: 2025-12-20
 draft: false
 description: 这是一个mc服务器加速的方法，通过端口转发+frp实现。
 image: /upload/image-YgDE.jpg
-tags: ["frp","mc","服务器"]
-category: 外版
+tags: ["Minecraft", "服务器", "教程"]
+category: "运维与建站"
 comment: true
 ---
 

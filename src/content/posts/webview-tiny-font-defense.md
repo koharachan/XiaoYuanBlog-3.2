@@ -5,8 +5,8 @@ updated: 2026-08-17
 draft: false
 description: "打包网页应用在华为鸿蒙 6（卓易通兼容环境）与 vivo Y33s 上卡片 5px 小字被系统 WebView 强制放大、Firefox 却正常的排查实录：三次试错，最终用「放大渲染再整体缩回」收场"
 image: ""
-tags: ["WebView", "CSS", "移动端", "安卓", "踩坑"]
-category: 外版
+tags: ["安卓", "编程", "踩坑记录"]
+category: "折腾与开发"
 comment: true
 ---
 

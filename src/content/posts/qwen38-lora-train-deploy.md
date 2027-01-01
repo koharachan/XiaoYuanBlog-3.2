@@ -5,8 +5,8 @@ updated: 2026-08-22
 draft: false
 description: "从 4×RTX PRO 6000 上训练 Qwen3.8-27B LoRA，到 vLLM 部署、frp 内网穿透、sub2 中转，再到 FlashInfer 在 SM120 上从编译失败到跑通的完整记录。踩过的坑：torch inductor 模板冲突、Mamba cache 不足、FlashInfer CUDA 版本不匹配、SM120 被当成 SM100 家族误判"
 image: ""
-tags: ["AI", "LLM", "LoRA", "vLLM", "部署", "实践记录"]
-category: 外版
+tags: ["LLM", "模型训练", "vLLM", "部署", "实践记录"]
+category: "AI 与模型"
 comment: true
 ---
 

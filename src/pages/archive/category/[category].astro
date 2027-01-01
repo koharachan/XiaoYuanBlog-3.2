@@ -1,7 +1,7 @@
 ---
-import Glass from "@/components/Glass.astro";
+import CategoryTabs from "@/components/CategoryTabs.astro";
+import PostCard from "@/components/PostCard.astro";
 import Sidebar from "@/components/Sidebar.astro";
-import Timeline from "@/components/Timeline.astro";
 import Base from "@/layouts/Base.astro";
 import { type Post, termPaths } from "@/lib/posts";
 
@@ -12,13 +12,11 @@ const { term, posts } = Astro.props as { term: string; posts: Post[] };
 ---
 <Base title={`分类：${term}`} description={`分类「${term}」下的 ${posts.length} 篇文章。`}>
 	<div class="layout">
-		<Glass quiet class="card reveal" variant="reading">
-			<div class="page-head">
-				<h1>{term}</h1>
-				<p>{posts.length} 篇文章 · <a href="/archive/">查看全部</a></p>
-			</div>
-			<Timeline posts={posts} />
-		</Glass>
+		<section class="posts" aria-labelledby="posts-title">
+			<h1 class="section-head" id="posts-title"><span class="section-head__no">#</span>{term}<small>{posts.length} 篇</small></h1>
+			<CategoryTabs active={term} />
+			{posts.map((post, i) => (<PostCard post={post} index={i} num={i + 1} eager={i < 2} />))}
+		</section>
 		<aside class="side"><Sidebar active={term} /></aside>
 	</div>
 </Base>

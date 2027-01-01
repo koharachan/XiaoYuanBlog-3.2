@@ -5,9 +5,10 @@ updated: 2026-08-20
 draft: false
 description: "284B MoE 模型 hash 层专家合并（T2）与宽度裁剪（W512）两条路线的 ppl 门禁执行全记录：完整操作、每个坑、根因分析与经验教训"
 image: 
-tags: ["MoE", "模型剪枝", "量化", "门禁", "DeepSeek"]
-category: 外版
+tags: ["LLM", "DeepSeek", "量化剪枝", "实践记录"]
+category: "AI 与模型"
 comment: true
+series: "DeepSeek-V4-Flash 剪枝手术"
 ---
 
 # DeepSeek-V4-Flash 剪枝手术门禁全记录

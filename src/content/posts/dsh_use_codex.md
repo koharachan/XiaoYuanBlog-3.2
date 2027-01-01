@@ -3,13 +3,18 @@ title: "修复 DSH 与 Codex 反代的“隐形战争”：真正出问题的不
 published: 2026-09-20
 updated: 2026-09-20
 draft: false
-description: "用dsh使用sub2api反代的codex模型"
+description: "DSH 接 OpenAI Responses / Codex 反代时，模型反复申请已有的 danger-full-access、带空 justification、还说模型不支持图片。拆开 DSH 工具定义 → Pi 适配层 → Responses 协议 → 反代 → 运行时校验整条链路，根因是 strict 模式和能力声明的语义错位，最后两行配置（supportsStrictMode: true、input: [text, image]）修好，并讲清它们为什么有效"
 image: ""
-tags: ["Ai", "Codex", "DSH", "反代", "sub2api", "实践记录"]
-category: 外版
+tags: ["DSH", "AI", "反向代理", "踩坑记录", "实践记录"]
+category: "AI 与模型"
+series: "DSH 折腾记"
 ---
 
 # 修复 DSH 与 Codex 反代的“隐形战争”：真正出问题的不是模型，而是协议语义
+
+> 一句话结论：DSH 接 Codex 风格反代时，模型反复申请已经生效的 `danger-full-access`、带空 `justification`、还被判定「不支持图片」，都不是模型的问题，而是工具 Schema 和能力声明在 Pi 的 OpenAI Responses 兼容层被传歪了。
+>
+> 最小修复只有两行：provider 加 `compat.supportsStrictMode: true`，模型加 `input: [text, image]`。改前备份 `settings.yaml`，改后按「配置 → Schema → 图片输入 → 工具执行」四层逐一验证。
 
 最近在折腾 DeepSeek Shell（DSH）接 OpenAI Responses / Codex 风格的反向代理时，我遇到了一组非常有迷惑性的错误：
 

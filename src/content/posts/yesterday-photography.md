@@ -5,8 +5,8 @@ updated: 2025-03-15
 draft: false
 description: "记录美好瞬间的摄影作品集"
 image: /upload/f5412f26758708dd86a2065071a1c257.jpg
-tags: ["摄影", "作品集", "生活记录", "影像"]
-category: 外版
+tags: ["摄影"]
+category: "生活随笔"
 comment: true
 ---
 

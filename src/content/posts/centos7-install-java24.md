@@ -3,10 +3,10 @@ title: centos7安装java24
 published: 2025-04-22
 updated: 2025-06-22
 draft: false
-description: 
+description: "在 CentOS 7 上用 wget 从 Oracle 下载 JDK 24 的 RPM 包并安装的简短记录，附每一步的截图。"
 image: /upload/image-VbxY.jpg
-tags: ["服务器","教程","centos","centos7"]
-category: 外版
+tags: ["服务器", "Linux", "教程"]
+category: "运维与建站"
 comment: true
 ---
 

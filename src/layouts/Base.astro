@@ -8,6 +8,7 @@ import SearchDialog from "@/components/SearchDialog.astro";
 import { analytics, author, site } from "@/config";
 import "@/styles/base.css";
 import "@/styles/prose.css";
+import "@/styles/md3.css";
 
 interface Props {
 	title?: string;
@@ -46,10 +47,10 @@ if (document.documentMode && !/[?&]modern=1/.test(location.search)) {
 // 2) 渲染前应用已保存的主题，避免闪烁。?theme=neon|cloud 可强制指定并记住。
 (function () {
 	var t = null;
-	var m = /[?&]theme=(neon|cloud)/.exec(location.search);
+	var m = /[?&]theme=(neon|cloud|md3)/.exec(location.search);
 	if (m) { t = m[1]; try { localStorage.setItem("theme", t); } catch (e) {} }
 	else { try { t = localStorage.getItem("theme"); } catch (e) {} }
-	if (t !== "neon" && t !== "cloud") t = defaultTheme;
+	if (t !== "neon" && t !== "cloud" && t !== "md3") t = defaultTheme;
 	document.documentElement.setAttribute("data-theme", t);
 })();
 </script>
@@ -57,6 +58,8 @@ if (document.documentMode && !/[?&]modern=1/.test(location.search)) {
 	/* Paint the right paper before the bundle loads, so the theme never flashes. */
 	html { background: #0b0b0b; color: #f5f3ee; }
 	html[data-theme="cloud"] { background: #f5f3ee; color: #0b0b0b; }
+	html[data-theme="md3"] { background: #fef7ff; color: #1d1b20; }
+	@media (prefers-color-scheme: dark) { html[data-theme="md3"] { background: #141218; color: #e6e0e9; } }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{fullTitle}</title>

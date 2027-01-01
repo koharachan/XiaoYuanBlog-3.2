@@ -3,10 +3,10 @@ title: 红米note4x移动定制/联发科MTK板刷面具root以及TWRP
 published: 2024-11-07
 updated: 2025-01-23
 draft: false
-description: 
+description: "红米 Note 4X：先用面具修补卡刷包里的 boot.img，再通过小米社区解锁 BL、刷入修补后的 boot 取得 root，附文件下载和步骤截图。"
 image: /upload/21750e6ed81dc48f0bc22bbe29ddf1df.jpg
-tags: ["root","教程","手机"]
-category: 外版
+tags: ["安卓", "教程"]
+category: "折腾与开发"
 comment: true
 ---
 

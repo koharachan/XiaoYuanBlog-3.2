@@ -2,12 +2,14 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeSlug from "rehype-slug";
 import { site } from "./src/config";
+import { legacyRedirects } from "./src/redirects";
 import { rehypeImages } from "./src/lib/rehype-images.mjs";
 import { rehypeTables } from "./src/lib/rehype-tables.mjs";
 
 export default defineConfig({
 	site: site.url,
 	trailingSlash: "always",
+	redirects: legacyRedirects,
 	build: {
 		format: "directory",
 		// One small stylesheet is cheaper to cache across pages than inlining it into every HTML file.

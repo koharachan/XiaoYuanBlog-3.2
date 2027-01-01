@@ -5,8 +5,8 @@ updated: 2025-04-01
 draft: false
 description: 探讨中国"网络厕所"现象的定义、特征、成因与影响
 image: 
-tags: ["社会","网络文化","网络安全","网络暴力","匿名文化"]
-category: 外版
+tags: ["社会"]
+category: "生活随笔"
 comment: true
 ---
 

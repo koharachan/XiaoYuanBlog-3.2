@@ -5,8 +5,8 @@ updated: 2026-08-19
 draft: false
 description: 莫谈国事的当代为何还有键政
 image: 
-tags: ["政治","笑话"]
-category: 外版
+tags: ["政治", "社会", "笑话"]
+category: "生活随笔"
 comment: true
 ---
 

@@ -5,8 +5,8 @@ updated: 2025-04-03
 draft: false
 description: Halo博客系统接入DeepSeek AI，实现自动写作功能，提升创作效率
 image: 
-tags: ["网站","教程","halo","deepseek", "AI写作", "博客插件"]
-category: 外版
+tags: ["网站", "AI", "DeepSeek", "教程"]
+category: "运维与建站"
 comment: true
 ---
 

@@ -14,6 +14,10 @@ const posts = defineCollection({
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
 		pinned: z.boolean().optional().default(false),
+		/** 不在首页列表出现，但可以通过链接、标签、分类、归档访问（原「内版」） */
+		unlisted: z.boolean().optional().default(false),
+		/** 系列名，同名文章会在文章页互相导航 */
+		series: z.string().optional().nullable().default(""),
 		comment: z.boolean().optional().default(true),
 		// 转载/来源信息（可选）
 		author: z.string().optional().nullable().default(""),

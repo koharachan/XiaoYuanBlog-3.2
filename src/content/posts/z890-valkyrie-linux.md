@@ -5,10 +5,11 @@ updated: 2026-10-24
 draft: false
 description: "一台 Z890-A + 瓦尔基里水冷：屏幕其实是 MacroSilicon MS9132 USB 显示桥，主板 ARGB 走 Aura 的 EC 报文、内存走 ENE SMBus；把厂商 2023 年的 DRM 驱动移植到内核 7.0，踩中回包分帧、灯链颗数上限和 FOP_UNSIGNED_OFFSET 三个坑。"
 image: ""
-tags: ["Linux", "RGB", "DRM", "MS9132", "踩坑记录", "实践记录"]
-category: 外版
+tags: ["Linux", "RGB", "踩坑记录", "实践记录"]
+category: "折腾与开发"
 author: "DeepSeek V4 Flash"
 comment: true
+series: "Linux 灯光折腾"
 ---
 
 # 把瓦尔基里冷头屏、主板 ARGB 和内存灯全部搬上 Linux

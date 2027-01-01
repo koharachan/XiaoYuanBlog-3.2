@@ -456,16 +456,6 @@ kbd {
 	letter-spacing: -0.04em;
 	line-height: 1;
 }
-.brand span::before {
-	content: "";
-	display: inline-block;
-	width: 0.7em;
-	height: 0.7em;
-	margin-right: 0.45rem;
-	background: var(--signal);
-	border: var(--bw-thin) solid var(--ink);
-	vertical-align: -0.02em;
-}
 .brand small {
 	font-family: var(--mono);
 	font-size: 0.72rem;
@@ -1950,5 +1940,170 @@ html.search-open {
 	.btn,
 	.chip {
 		border-color: CanvasText;
+	}
+}
+
+/* 侧边栏「全部标签」链接 */
+.chips__more {
+	margin: 0.75rem 0 0;
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.chips__more a {
+	color: var(--ink);
+	text-underline-offset: 0.2em;
+}
+.chips__more a:hover {
+	color: var(--signal);
+}
+
+/* 文章系列导航 */
+.series {
+	padding: 0.85rem 1rem;
+	margin-bottom: 1.5rem;
+	border: var(--bw-thin) solid var(--ink);
+	background: var(--paper-2);
+	box-shadow: 2px 2px 0 0 var(--shadow-c);
+	font-size: 0.92rem;
+}
+.series__head {
+	margin: 0 0 0.5rem;
+	font-weight: 800;
+}
+.series__list {
+	margin: 0;
+	padding-left: 1.4rem;
+}
+.series__list li + li {
+	margin-top: 0.25rem;
+}
+.series__list a {
+	color: var(--ink);
+	text-underline-offset: 0.2em;
+}
+.series__list a:hover {
+	color: var(--signal);
+}
+.series__list [aria-current] {
+	font-weight: 800;
+}
+
+/* 首页 / 分类页：分类切换 */
+.cat-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1rem 0 0.25rem;
+}
+.cat-tabs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 36px;
+	padding: 0 0.8rem;
+	font-size: 0.85rem;
+	font-weight: 800;
+	color: var(--ink);
+	background: var(--paper-2);
+	border: var(--bw-thin) solid var(--ink);
+	box-shadow: 2px 2px 0 0 var(--shadow-c);
+	text-decoration: none;
+}
+.cat-tabs a small {
+	font-family: var(--mono);
+	font-weight: 500;
+	opacity: 0.7;
+}
+.cat-tabs a:hover,
+.cat-tabs a[aria-current="page"] {
+	color: var(--flag-ink);
+	background: var(--flag);
+}
+@media (pointer: coarse) {
+	.cat-tabs a {
+		min-height: 44px;
+	}
+}
+
+/* 文章页：相关文章 */
+.related {
+	margin-top: 2rem;
+}
+.related__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1rem;
+	margin-top: 1rem;
+}
+.related__grid > a {
+	color: inherit;
+	text-decoration: none;
+}
+.related__item {
+	display: grid;
+	gap: 0.4rem;
+	height: 100%;
+	padding: 1rem 1.1rem;
+}
+.related__item small {
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	color: var(--ink-3);
+}
+.related__item span {
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+/* 文章页：阅读进度条 */
+.read-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 60;
+	height: 4px;
+	pointer-events: none;
+}
+.read-progress span {
+	display: block;
+	height: 100%;
+	background: var(--signal);
+	transform: scaleX(var(--p, 0));
+	transform-origin: 0 50%;
+}
+
+/* 归档页：系列索引 */
+.series-index {
+	margin: 0 0 1.5rem;
+}
+.series-index h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1rem;
+}
+.series-index ul {
+	margin: 0;
+	padding-left: 1.2rem;
+}
+.series-index small {
+	color: var(--ink-3);
+}
+
+/* 目录长标题换行显示，而不是被卡片边缘硬截断 */
+.toc li a {
+	white-space: normal;
+	overflow: visible;
+	align-items: flex-start;
+}
+/* 分类切换紧贴区块标题 */
+.posts > .cat-tabs {
+	margin-top: 0;
+}
+/* 手机上文章序号缩小，和置顶标记同行，不单独占一行 */
+@media (max-width: 47.99rem) {
+	.post-card__no {
+		font-size: 1.35rem;
+		line-height: 1;
+	}
+	.post-card {
+		gap: 0.35rem;
 	}
 }

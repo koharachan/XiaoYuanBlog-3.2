@@ -16,7 +16,7 @@ const { post, full = false } = Astro.props;
 	)}
 	<li><Icon name="folder" /><a href={categoryUrl(post.category)}>{post.category || "未分类"}</a></li>
 	<li><Icon name="text" />{post.words} 字</li>
-	{full && <li><Icon name="clock" />约 {post.minutes} 分钟</li>}
+	<li><Icon name="clock" />约 {post.minutes} 分钟</li>
 	{full && post.tags.length > 0 && (
 		<li><Icon name="tag" />{post.tags.map((t, i) => (<>{i > 0 && <span aria-hidden="true">/</span>}<a href={tagUrl(t)}>{t}</a></>))}</li>
 	)}

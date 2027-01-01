@@ -294,3 +294,50 @@
 .prose h4:hover .anchor {
 	opacity: 1;
 }
+
+/* 标题锚点：悬停出现 #，点击复制本节链接 */
+.prose .h-anchor {
+	margin-left: 0.4em;
+	font-family: var(--mono);
+	font-size: 0.8em;
+	color: var(--ink-3);
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.prose h2:hover .h-anchor,
+.prose h3:hover .h-anchor,
+.prose h4:hover .h-anchor,
+.prose .h-anchor:focus-visible {
+	opacity: 1;
+}
+.prose .h-anchor.copied::after {
+	content: " 已复制";
+	font-size: 0.7em;
+}
+@media (pointer: coarse) {
+	.prose .h-anchor {
+		opacity: 0.5;
+	}
+}
+
+/* 宽表格：首列固定 + 两侧滚动阴影提示 */
+.table-wrap {
+	background:
+		linear-gradient(to right, var(--paper-2) 30%, transparent) left / 2.5rem 100% no-repeat local,
+		linear-gradient(to left, var(--paper-2) 30%, transparent) right / 2.5rem 100% no-repeat local,
+		radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), transparent) left / 0.9rem 100% no-repeat scroll,
+		radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+@media (max-width: 47.99rem) {
+	.prose .table-wrap th:first-child,
+	.prose .table-wrap td:first-child {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		box-shadow: 2px 0 0 0 var(--ink);
+	}
+	.prose .table-wrap td:first-child {
+		background: var(--paper-2);
+	}
+}

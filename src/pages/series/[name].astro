@@ -1,0 +1,22 @@
+---
+import Glass from "@/components/Glass.astro";
+import PostCard from "@/components/PostCard.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import Base from "@/layouts/Base.astro";
+import { getAllSeries, type Post } from "@/lib/posts";
+
+export async function getStaticPaths() {
+	const all = await getAllSeries();
+	return all.map((s) => ({ params: { name: s.name }, props: { name: s.name, posts: s.posts } }));
+}
+const { name, posts } = Astro.props as { name: string; posts: Post[] };
+---
+<Base title={`系列：${name}`} description={`系列「${name}」，共 ${posts.length} 篇，按发布顺序阅读。`}>
+	<div class="layout">
+		<section class="posts" aria-labelledby="posts-title">
+			<h1 class="section-head" id="posts-title"><span class="section-head__no">系列</span>{name}<small>{posts.length} 篇 · 按顺序阅读</small></h1>
+			{posts.map((post, i) => (<PostCard post={post} index={i} num={i + 1} eager={i < 2} />))}
+		</section>
+		<aside class="side"><Sidebar /></aside>
+	</div>
+</Base>

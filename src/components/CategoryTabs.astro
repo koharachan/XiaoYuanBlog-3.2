@@ -1,0 +1,16 @@
+---
+import { getCategories } from "@/lib/posts";
+
+interface Props {
+	/** 当前分类；首页传空表示「全部」 */
+	active?: string;
+}
+const { active = "" } = Astro.props;
+const categories = await getCategories();
+---
+<nav class="cat-tabs" aria-label="按分类浏览">
+	<a href="/" aria-current={active === "" ? "page" : undefined}>全部</a>
+	{categories.map((c) => (
+		<a href={c.url} aria-current={active === c.name ? "page" : undefined}>{c.name}<small>{c.count}</small></a>
+	))}
+</nav>

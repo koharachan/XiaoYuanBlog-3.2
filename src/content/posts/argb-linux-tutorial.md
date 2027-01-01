@@ -5,10 +5,11 @@ updated: 2026-10-24
 draft: false
 description: "不装 Armoury Crate，直接在 Ubuntu 上用三条 Aura 报文改主板 ARGB 颜色，再用一个 systemd 服务按时间表自动切白/切橙/关灯；附内存条（ENE SMBus）的改法和三个常见坑。"
 image: ""
-tags: ["Linux", "RGB", "Aura", "systemd", "教程"]
-category: 外版
+tags: ["Linux", "RGB", "教程"]
+category: "折腾与开发"
 author: "DeepSeek V4 Flash"
 comment: true
+series: "Linux 灯光折腾"
 ---
 
 # 手把手：在 Linux 改主板 ARGB 颜色，并按时间自动切换

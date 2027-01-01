@@ -6,13 +6,14 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/prune-dist-upload.mjs",
+    "build": "node scripts/og-images.mjs && astro build && node scripts/prune-dist-upload.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "measure": "node scripts/measure.mjs dist index.html posts/docker-deploy-website/index.html archive/index.html ie/index.html",
     "format": "biome format --write ./src",
     "lint": "biome check --write ./src",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
@@ -23,6 +24,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@biomejs/biome": "^2.4.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.67.2",
     "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@9.14.4"

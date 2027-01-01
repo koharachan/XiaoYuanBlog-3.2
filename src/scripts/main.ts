@@ -4,7 +4,7 @@
  * 视觉为瑞士国际主义 + 新野兽派：纯 CSS 的粗边框与硬投影，不再加载液态玻璃脚本。
  */
 
-type Theme = "neon" | "cloud";
+type Theme = "neon" | "cloud" | "md3";
 const html = document.documentElement;
 const $ = <T extends Element = HTMLElement>(
 	sel: string,
@@ -17,7 +17,8 @@ const $$ = <T extends Element = HTMLElement>(
 
 /* ---------- theme ---------- */
 function currentTheme(): Theme {
-	return html.dataset.theme === "cloud" ? "cloud" : "neon";
+	const t = html.dataset.theme;
+	return t === "cloud" || t === "md3" ? t : "neon";
 }
 function setTheme(t: Theme) {
 	html.dataset.theme = t;
@@ -32,7 +33,7 @@ function setTheme(t: Theme) {
 	);
 	$("meta[name=theme-color]")?.setAttribute(
 		"content",
-		t === "cloud" ? "#f5f3ee" : "#0b0b0b",
+		t === "cloud" ? "#f5f3ee" : t === "md3" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "#141218" : "#fef7ff") : "#0b0b0b",
 	);
 	syncGiscusTheme();
 }
@@ -536,6 +537,52 @@ if (tocLinks.length && "IntersectionObserver" in window) {
 	map.forEach((_, h) => io.observe(h));
 }
 
+/* ---------- reading progress ---------- */
+const progress = $(".read-progress span");
+const article = $(".article__body");
+if (progress && article) {
+	let queued = false;
+	const update = () => {
+		queued = false;
+		const r = article.getBoundingClientRect();
+		const total = r.height - innerHeight;
+		const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+		progress.style.setProperty("--p", p.toFixed(4));
+	};
+	const onScroll = () => {
+		if (!queued) {
+			queued = true;
+			requestAnimationFrame(update);
+		}
+	};
+	addEventListener("scroll", onScroll, { passive: true });
+	addEventListener("resize", onScroll, { passive: true });
+	update();
+}
+
+/* ---------- heading anchors ---------- */
+$$<HTMLHeadingElement>(".prose h2[id], .prose h3[id], .prose h4[id]").forEach((h) => {
+	const a = document.createElement("a");
+	a.className = "h-anchor";
+	a.href = `#${h.id}`;
+	a.textContent = "#";
+	a.setAttribute("aria-label", `复制「${h.textContent?.trim() ?? ""}」这一节的链接`);
+	a.addEventListener("click", (e) => {
+		e.preventDefault();
+		const url = `${location.origin}${location.pathname}#${h.id}`;
+		history.replaceState(null, "", `#${h.id}`);
+		h.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+		navigator.clipboard?.writeText(url).then(
+			() => {
+				a.classList.add("copied");
+				setTimeout(() => a.classList.remove("copied"), 1600);
+			},
+			() => {},
+		);
+	});
+	h.appendChild(a);
+});
+
 /* ---------- back to top ---------- */
 const totop = $("#totop");
 if (totop) {
@@ -583,7 +630,8 @@ $("#share")?.addEventListener("click", async (e) => {
 /* ---------- giscus (lazy) ---------- */
 const comments = $("#comments");
 function giscusTheme() {
-	return currentTheme() === "cloud" ? "light" : "transparent_dark";
+	const t = currentTheme();
+	return t === "cloud" ? "light" : t === "md3" ? "preferred_color_scheme" : "transparent_dark";
 }
 function syncGiscusTheme() {
 	const frame = $<HTMLIFrameElement>("iframe.giscus-frame");

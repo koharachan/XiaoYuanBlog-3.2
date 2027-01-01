@@ -18,6 +18,10 @@ export const site = {
 	defaultTheme: "cloud" as "neon" | "cloud",
 	/** 文章超过多少天未更新时显示“可能过时”提示 */
 	outdatedDays: 180,
+	/** 侧边栏标签云最多显示多少个（归档页显示全部） */
+	sidebarTagLimit: 18,
+	/** 不在侧边栏/归档标签云里公开展示的标签（文章内和标签页照常可用） */
+	hiddenTags: ["MTF", "韶关", "政治"],
 };
 
 export const author = {
@@ -47,7 +51,6 @@ export const footerLinks = [
 	{ name: "jinao的小窝", url: "https://cn.jinao.wang/" },
 	{ name: "洛嗷呜の小站", url: "https://luoaowoo.cn/" },
 	{ name: "和女生聊天话题", url: "https://www.lee8.com/" },
-	{ name: "魔域游戏", url: "https://weibo.com/ttarticle/p/show?id=2309405333861231099934" },
 ];
 
 /** 友链页展示的朋友们 */

@@ -5,8 +5,8 @@ updated: 2026-01-01
 draft: false
 description: 对比分析不同免费/低成本网站托管方案，包括GitHub Pages、腾讯EdgeOne、SCDN、CloudFront等的性能表现
 image: 
-tags: ["日常","网站", "网站托管", "CDN", "性能对比"]
-category: 外版
+tags: ["网站", "CDN", "性能测试", "实践记录"]
+category: "运维与建站"
 comment: true
 ---
 

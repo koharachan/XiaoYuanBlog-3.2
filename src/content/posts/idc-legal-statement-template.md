@@ -5,8 +5,8 @@ updated: 2025-06-23
 draft: false
 description: 这是一个IDC项目的法律声明模板，方便为idc网站快速制作法律声明，只需要将公司字号替换为您的真实公司字号即可。
 image: 
-tags: ["模板","闲的没事干","教程","IDC"]
-category: 外版
+tags: ["模板", "网站", "闲的没事干"]
+category: "运维与建站"
 comment: true
 ---
 

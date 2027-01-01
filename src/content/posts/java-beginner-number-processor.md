@@ -3,10 +3,10 @@ title: 从零开始编写数字处理程序：一个Java小白的完整指南
 published: 2025-10-07
 updated: 2025-10-07
 draft: false
-description: 
+description: "给 Java 新手的一步步指南：输入处理、随机排序算法、去重和单调栈，最后做出一个带动画效果、能自动识别中英文的数字处理程序"
 image: 
-tags: ["教程","java"]
-category: 外版
+tags: ["编程", "教程"]
+category: "折腾与开发"
 comment: true
 ---
 
