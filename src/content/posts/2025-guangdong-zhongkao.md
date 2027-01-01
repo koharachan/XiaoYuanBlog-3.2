@@ -5,8 +5,8 @@ updated: 2025-07-06
 draft: false
 description: 一个关于广东省2025年中考题目的故事
 image: /upload/image-XCtB.jpg
-tags: ["中考","笑话"]
-category: 外版
+tags: ["笑话", "学习"]
+category: "生活随笔"
 comment: true
 ---
 

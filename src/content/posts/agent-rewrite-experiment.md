@@ -5,9 +5,10 @@ updated: 2026-08-19
 draft: false
 description: "把模型答砸的 7699 条对话丢给 Kimi K3、GLM 5.3、DeepSeek V4 Pro 三家重答再选优。记录三家 agent 的真实工作方式：GLM 搭流水线、DeepSeek 硬编码直写、Kimi 一次性生成，以及我从中看到的东西"
 image: ""
-tags: ["AI", "LLM", "数据蒸馏", "agent", "实践记录"]
-category: 外版
+tags: ["AI", "LLM", "Agent", "数据蒸馏", "实践记录"]
+category: "AI 与模型"
 comment: true
+series: "大模型重答实验"
 ---
 
 # 让三家大模型给我的训练数据重答：一次蒸馏实验的流水账

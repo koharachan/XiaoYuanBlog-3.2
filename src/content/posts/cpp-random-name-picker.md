@@ -5,8 +5,8 @@ updated: 2025-12-20
 draft: false
 description: 
 image: /upload/image-LIRH-MWbk-yfre-cxiB.jpg
-tags: ["c++","日常"]
-category: 外版
+tags: ["编程", "日常"]
+category: "折腾与开发"
 comment: true
 ---
 

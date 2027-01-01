@@ -3,10 +3,10 @@ title: yszmnl2233.asia我又买回来了~
 published: 2025-09-20
 updated: 2025-09-20
 draft: false
-description: 
+description: "把老域名 yszmnl2233.asia 重新买了回来，顺便聊聊这个站换过的几个域名和 CDN，以及现在的 301 跳转方案"
 image: 
-tags: ["未标签"]
-category: 外版
+tags: ["网站", "日常"]
+category: "站点日志"
 comment: true
 ---
 

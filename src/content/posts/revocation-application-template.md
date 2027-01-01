@@ -5,8 +5,8 @@ updated: 2025-06-23
 draft: false
 description: 这是一个撤消处分申请书的模板，用于向领导、老师申请撤消处分。
 image: 
-tags: ["模板","闲的没事干"]
-category: 外版
+tags: ["模板", "闲的没事干"]
+category: "生活随笔"
 comment: true
 ---
 

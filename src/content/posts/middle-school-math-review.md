@@ -3,10 +3,10 @@ title: 初中数学复习总结
 published: 2025-06-27
 updated: 2025-08-09
 draft: false
-description: 
+description: "按人教版顺序整理的初中数学复习笔记，从有理数开始，覆盖初一到初三的主要知识点"
 image: 
 tags: ["学习"]
-category: 外版
+category: "生活随笔"
 comment: true
 ---
 

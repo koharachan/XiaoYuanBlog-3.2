@@ -6,7 +6,7 @@ draft: false
 description: 韶关夜景摄影作品集
 image: /upload/IMG20241129193908.jpg
 tags: ["摄影"]
-category: 外版
+category: "生活随笔"
 comment: true
 ---
 

@@ -5,8 +5,8 @@ updated: 2026-05-16
 draft: false
 description: 小原blog 3.2 版本更新记录，包括 UI 重构、性能优化、代码清理、全屏首屏背景、收款页重设计
 image: /upload/banner-bg-desktop.png
-tags: ["更新"]
-category: 外版
+tags: ["更新", "网站"]
+category: "站点日志"
 comment: true
 ---
 *本次代码修改及文章撰写均由 DeepSeek V4 Pro 完成，本文记录了开发过程中踩到的典型陷阱和对应的解决思路。*

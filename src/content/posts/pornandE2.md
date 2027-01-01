@@ -5,8 +5,8 @@ updated: 2026-08-19
 draft: false
 description: 我是xyn喵~
 image: 
-tags: ["MTF","笑话"]
-category: 外版
+tags: ["MTF", "笑话"]
+category: "生活随笔"
 comment: true
 ---
 

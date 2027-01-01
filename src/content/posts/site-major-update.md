@@ -5,8 +5,8 @@ updated: 2025-01-05
 draft: false
 description: 
 image: /upload/image.jpg
-tags: ["更新"]
-category: 外版
+tags: ["更新", "网站"]
+category: "站点日志"
 comment: true
 ---
 

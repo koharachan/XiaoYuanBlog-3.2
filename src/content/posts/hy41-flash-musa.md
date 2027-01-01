@@ -5,10 +5,17 @@ updated: 2026-12-26
 draft: false
 description: "双卡实测腾讯 HY 4.1 Flash INT4，拆开算预填充、解码、KV 命中和 HTTP 的成本。再用三张 S4000 验证自写 Triton 算子和多卡调度。源码与 WebUI 已按 MIT 开源。"
 image: ""
-tags: ["摩尔线程", "MUSA", "Triton", "混元", "模型推理", "开源"]
-category: 外版
+tags: ["LLM", "模型推理", "MUSA", "性能测试", "实践记录"]
+category: "AI 与模型"
 comment: true
+pinned: true
 ---
+
+> 一句话结论：两张 MTT S4000 能跑起腾讯 HY 4.1 Flash INT4 全量模型，但引擎里的 **41.59 token/s 只是纯解码**；把首个 token 的等待算回来只剩 **11.35**，走 HTTP 开 32 路并发是 **9.30**，首字 P95 要 **25.63 秒**。
+>
+> 自写 Triton 路由算子快了约 2 倍（151 → 80 微秒），但一次专家计算仍要 12.74 毫秒，端到端几乎没变。按 3.72 元/小时租金，HTTP 口径约 **111 元/百万输出 token**。代码和 WebUI 已按 MIT 开源。
+>
+> English version: [Running HY 4.1 Flash on Moore Threads S4000](/posts/hy41-flash-musa-en/)
 
 我第一次觉得这套服务有点离谱，是把并发从 16 调到 32 的时候。
 

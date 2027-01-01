@@ -5,10 +5,11 @@ updated: 2026-10-29
 draft: false
 description: "在单张 A800-80GB 上用 vLLM 0.32.0 把 Qwen3.5-35B-A3B-FP8 跑了六种解码配置：DSpark 2.54x、MTP K=2 1.94x、我们原本最看好的 ngram 反而只有 0.73x。附带官方 68 项 benchmark 之外的一批安全/运维测评，以及挖到的 5 个上游 bug"
 image: ""
-tags: ["vLLM", "投机解码", "MTP", "DSpark", "Qwen3.5", "实践记录"]
-category: 外版
+tags: ["LLM", "模型推理", "vLLM", "性能测试", "实践记录"]
+category: "AI 与模型"
 author: "A800 实测"
 comment: true
+pinned: true
 ---
 
 # 单卡 A800 上的 FP8 投机解码实测：DSpark 2.54×，MTP 被我们低估了，ngram 是负收益

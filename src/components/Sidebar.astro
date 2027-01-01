@@ -1,5 +1,5 @@
 ---
-import { author } from "@/config";
+import { author, site } from "@/config";
 import { getCategories, getPosts, getTags } from "@/lib/posts";
 import Glass from "./Glass.astro";
 import Icon from "./Icon.astro";
@@ -9,13 +9,18 @@ interface Props {
 	active?: string;
 	/** 是否显示分类与标签（文章页用目录替代） */
 	terms?: boolean;
+	/** 标签云显示全部（归档页用），否则只显示前 sidebarTagLimit 个 */
+	allTags?: boolean;
 }
-const { active, terms = true } = Astro.props;
+const { active, terms = true, allTags = false } = Astro.props;
 const [posts, categories, tags] = await Promise.all([
 	getPosts(),
 	getCategories(),
 	getTags(),
 ]);
+const publicTags = tags.filter((t) => !site.hiddenTags.includes(t.name));
+const shownTags = allTags ? publicTags : publicTags.slice(0, site.sidebarTagLimit);
+const moreTags = publicTags.length - shownTags.length;
 type IconName = "github" | "bilibili" | "qq" | "mail" | "rss";
 ---
 <Glass quiet class="card profile reveal" style="--i:1">
@@ -51,10 +56,11 @@ type IconName = "github" | "bilibili" | "qq" | "mail" | "rss";
 		<Glass quiet class="card reveal" style="--i:4">
 			<h3 class="card__title">标签</h3>
 			<div class="chips">
-				{tags.map((t) => (
+				{shownTags.map((t) => (
 					<a class="chip" href={t.url} aria-current={active === t.name ? "page" : undefined}>{t.name} <small>{t.count}</small></a>
 				))}
 			</div>
+			{moreTags > 0 && <p class="chips__more"><a href="/archive/">全部标签（还有 {moreTags} 个）→</a></p>}
 		</Glass>
 	</>
 )}

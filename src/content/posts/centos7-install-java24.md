@@ -5,8 +5,8 @@ updated: 2025-06-22
 draft: false
 description: 
 image: /upload/image-VbxY.jpg
-tags: ["服务器","教程","centos","centos7"]
-category: 外版
+tags: ["服务器", "Linux", "教程"]
+category: "运维与建站"
 comment: true
 ---
 

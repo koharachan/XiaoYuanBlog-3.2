@@ -5,9 +5,10 @@ updated: 2026-08-21
 draft: false
 description: "在阿里云 2核/1.8G 小机器上，用官方 PolarFlex 栈一键部署 PolarDB PostgreSQL 轻量版，并与原生 PostgreSQL 13、MySQL 8 用 sysbench 同数据同负载对比。结果：PolarDB-PG 与原生 PG 几乎打平（同内核的直接证据），PG 系明显快于 MySQL；真正区别在方言、生态与部署运维形态。但比性能更重要的，是 PolarDB 栈相比原生 PG 多出来的一大块攻击面：MaxScale/backup_ctl/universe 全以 root 运行、代理里写死超级用户明文口令、多个端口公网裸奔、secrets 用 base64 落盘——这些裸 PostgreSQL 都没有，附带加固清单"
 image: ""
-tags: ["PolarDB", "PolarFlex", "PostgreSQL", "MySQL", "数据库", "性能测试", "sysbench", "信创", "安全", "攻击面"]
-category: 外版
+tags: ["数据库", "安全", "性能测试", "实践记录"]
+category: "运维与建站"
 comment: true
+pinned: true
 ---
 # 三库实测对比：PolarDB PostgreSQL 轻量版（PolarFlex 部署）vs 原生 PostgreSQL vs MySQL
 

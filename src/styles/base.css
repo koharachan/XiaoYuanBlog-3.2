@@ -1952,3 +1952,48 @@ html.search-open {
 		border-color: CanvasText;
 	}
 }
+
+/* 侧边栏「全部标签」链接 */
+.chips__more {
+	margin: 0.75rem 0 0;
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.chips__more a {
+	color: var(--ink);
+	text-underline-offset: 0.2em;
+}
+.chips__more a:hover {
+	color: var(--signal);
+}
+
+/* 文章系列导航 */
+.series {
+	padding: 0.85rem 1rem;
+	margin-bottom: 1.5rem;
+	border: var(--bw-thin) solid var(--ink);
+	background: var(--paper-2);
+	box-shadow: 2px 2px 0 0 var(--shadow-c);
+	font-size: 0.92rem;
+}
+.series__head {
+	margin: 0 0 0.5rem;
+	font-weight: 800;
+}
+.series__list {
+	margin: 0;
+	padding-left: 1.4rem;
+}
+.series__list li + li {
+	margin-top: 0.25rem;
+}
+.series__list a {
+	color: var(--ink);
+	text-underline-offset: 0.2em;
+}
+.series__list a:hover {
+	color: var(--signal);
+}
+.series__list [aria-current] {
+	font-weight: 800;
+}

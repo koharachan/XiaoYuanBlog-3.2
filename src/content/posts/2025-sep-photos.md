@@ -5,8 +5,8 @@ updated: 2025-09-20
 draft: false
 description: 2025年9月摄影集
 image: /upload/wx_camera_1757759856975.jpg
-tags: ["摄影","闲的没事干"]
-category: 外版
+tags: ["摄影", "闲的没事干"]
+category: "生活随笔"
 comment: true
 ---
 

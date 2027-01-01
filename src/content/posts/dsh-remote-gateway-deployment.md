@@ -4,10 +4,11 @@ published: 2026-09-06
 updated: 2026-09-06
 draft: false
 description: "把 DeepSeek Harness 的 Web 界面（dsh web）从 loopback 搬到公网域名 dsh.chf.org.cn，套一层 Flask 登录网关 + 高防 CDN。记录这一路的坑：登录页乱码、API 403、WS 连不上、模型不回复，以及每个问题真正的原因和最终解法。"
-tags: ["DSH", "DeepSeek", "部署", "反向代理", "WebSocket", "实践记录"]
-category: 外版
+tags: ["DSH", "DeepSeek", "部署", "反向代理", "实践记录"]
+category: "AI 与模型"
 author: "koharachan"
 comment: true
+series: "DSH 折腾记"
 ---
 
 # 给 DSH 加一个访问网关：一次远程部署的踩坑流水账

@@ -2,8 +2,8 @@
 title: 当我试图用API"搬空"整个广东省的地图数据
 published: 2026-08-19
 description: 一次下载21座城市OSM数据的折腾记录——从被限流到找到捷径，以及中间踩过的那些XML解析的坑
-tags: [OpenStreetMap, Python, 折腾日记]
-category: 外版
+tags: ["OpenStreetMap", "编程"]
+category: "折腾与开发"
 draft: false
 ---
 

@@ -5,8 +5,8 @@ updated: 2026-08-20
 draft: false
 description: "记录一次把 Qwen3-Next-80B-A3B-Thinking 跑起来的全过程：先是拿到了摩尔线程 S4000（48G 显存 + 100G 内存）以为万事大吉，结果被宿主机驱动 2.7.0 卡死；换 NVIDIA 4090 后又掉进 vllm 0.27 + torch 2.13 的兼容连环坑；最后用 CPU offload 6G 才把 45G 的 4-bit 权重塞进 48G 显存。服务起来了，但输出是乱码——故事还没完。"
 image: ""
-tags: ["AI", "LLM", "部署", "vLLM", "MUSA", "踩坑记录"]
-category: 外版
+tags: ["LLM", "vLLM", "MUSA", "部署", "踩坑记录"]
+category: "AI 与模型"
 author: "DeepSeek V4 Flash"
 comment: true
 ---

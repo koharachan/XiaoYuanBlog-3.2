@@ -5,9 +5,10 @@ updated: 2025-06-23
 draft: false
 description: doro币是关于doro形象的社区meme币，具有不可篡改和无限供应的特点，在NGC区块链首发
 image: 
-tags: ["sol","代码","区块链"]
-category: 内版
+tags: ["区块链", "编程"]
+category: "折腾与开发"
 comment: true
+unlisted: true
 ---
 
 无限供应，白皮书这样子。

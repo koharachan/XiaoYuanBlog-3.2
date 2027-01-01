@@ -5,8 +5,8 @@ updated: 2025-04-04
 draft: false
 description: 
 image: /upload/image-nhAz.jpg
-tags: ["网站","服务器","教程"]
-category: 外版
+tags: ["网站", "服务器", "教程"]
+category: "运维与建站"
 comment: true
 ---
 

@@ -5,8 +5,8 @@ updated: 2025-07-14
 draft: false
 description: 腾讯edgeone激活码分享
 image: 
-tags: ["CDN","腾讯云"]
-category: 外版
+tags: ["CDN", "网站"]
+category: "运维与建站"
 comment: true
 ---
 

@@ -5,8 +5,8 @@ updated: 2025-01-23
 draft: false
 description: 
 image: /upload/21750e6ed81dc48f0bc22bbe29ddf1df.jpg
-tags: ["root","教程","手机"]
-category: 外版
+tags: ["安卓", "教程"]
+category: "折腾与开发"
 comment: true
 ---
 

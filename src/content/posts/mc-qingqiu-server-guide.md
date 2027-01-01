@@ -5,9 +5,10 @@ updated: 2025-09-20
 draft: false
 description: 
 image: /upload/image-FNRg.jpg
-tags: ["未标签"]
-category: 内版
+tags: ["Minecraft", "服务器", "教程"]
+category: "运维与建站"
 comment: true
+unlisted: true
 ---
 
 ## 前言

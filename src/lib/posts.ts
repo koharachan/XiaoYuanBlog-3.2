@@ -14,6 +14,8 @@ export interface Post {
 	tags: string[];
 	category: string;
 	pinned: boolean;
+	unlisted: boolean;
+	series: string;
 	image: string;
 	imageSize: { width: number; height: number } | null;
 	words: number;
@@ -46,6 +48,8 @@ async function load(): Promise<Post[]> {
 			tags: (entry.data.tags || []).map((t) => t.trim()).filter(Boolean),
 			category: (entry.data.category || "").trim(),
 			pinned: !!entry.data.pinned,
+			unlisted: !!entry.data.unlisted,
+			series: (entry.data.series || "").trim(),
 			image,
 			imageSize: image.startsWith("/") ? publicImageSize(image) : null,
 			words,
@@ -89,6 +93,19 @@ export interface Term {
 	name: string;
 	count: number;
 	url: string;
+}
+
+/** 首页列表用：去掉 unlisted（原「内版」）文章 */
+export async function getListedPosts(): Promise<Post[]> {
+	return (await getPosts()).filter((p) => !p.unlisted);
+}
+
+/** 同一系列的文章，按发布时间正序 */
+export async function getSeries(name: string): Promise<Post[]> {
+	if (!name) return [];
+	return (await getPosts())
+		.filter((p) => p.series === name)
+		.sort((a, b) => a.published.getTime() - b.published.getTime());
 }
 
 export async function getTags(): Promise<Term[]> {

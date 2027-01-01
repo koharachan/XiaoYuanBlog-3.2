@@ -6,10 +6,10 @@ import PostCard from "@/components/PostCard.astro";
 import Sidebar from "@/components/Sidebar.astro";
 import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
-import { getPosts, getTags } from "@/lib/posts";
+import { getListedPosts, getPosts, getTags } from "@/lib/posts";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const posts = await getPosts();
+	const posts = await getListedPosts();
 	return paginate(posts, { pageSize: site.postsPerPage });
 }) satisfies GetStaticPaths;
 
