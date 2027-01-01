@@ -587,3 +587,537 @@ a:hover {
 	margin: 0;
 	color: #2b6cb0;
 }
+
+/* ==========================================================================
+   IE6 / Windows XP 外观：窗口、菜单栏、工具栏、地址栏、信息栏、状态栏，
+   以及 2000 年代门户站风格的正文。只用 CSS2 和渐变的降级写法。
+   ========================================================================== */
+html,
+body {
+	background: #3a6ea5;
+}
+body {
+	padding: 12px;
+	font: 12px/1.6 Tahoma, "宋体", SimSun, "Microsoft YaHei", sans-serif;
+	color: #000;
+}
+a {
+	color: #0000cc;
+	text-decoration: underline;
+}
+a:visited {
+	color: #551a8b;
+}
+a:hover {
+	color: #ff3300;
+}
+.iewin {
+	max-width: 1100px;
+	margin: 0 auto;
+	background: #ece9d8;
+	border: 3px solid #0831d9;
+	border-top: 0;
+	-webkit-border-radius: 8px 8px 0 0;
+	border-radius: 8px 8px 0 0;
+	box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.45);
+}
+.iewin-title {
+	height: 30px;
+	line-height: 30px;
+	padding: 0 4px 0 8px;
+	color: #fff;
+	font: bold 13px/30px "Trebuchet MS", Tahoma, "Microsoft YaHei", sans-serif;
+	text-shadow: 1px 1px 0 #0f1f80;
+	background: #0a5be4;
+	background: -webkit-linear-gradient(top, #3d95ff 0%, #0058ee 12%, #0154e3 50%, #0049d6 88%, #0034b4 100%);
+	background: linear-gradient(to bottom, #3d95ff 0%, #0058ee 12%, #0154e3 50%, #0049d6 88%, #0034b4 100%);
+	-webkit-border-radius: 7px 7px 0 0;
+	border-radius: 7px 7px 0 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.iewin-ico,
+.af-ico,
+.st-i {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	line-height: 15px;
+	text-align: center;
+	font: italic bold 14px/15px Georgia, "Times New Roman", serif;
+	color: #1a72d6;
+	text-shadow: none;
+	background: #fff;
+	-webkit-border-radius: 8px;
+	border-radius: 8px;
+	vertical-align: middle;
+	margin-right: 6px;
+	border: 1px solid #f5b800;
+}
+.iewin-name {
+	vertical-align: middle;
+}
+.iewin-btns {
+	float: right;
+	margin-top: 4px;
+}
+.iewin-btns .wb {
+	float: left;
+	width: 21px;
+	height: 21px;
+	margin-left: 2px;
+	line-height: 19px;
+	text-align: center;
+	color: #fff;
+	font: bold 13px/19px Tahoma, sans-serif;
+	text-decoration: none;
+	border: 1px solid #fff;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+	background: #2663e0;
+	background: -webkit-linear-gradient(top, #5a9cf8, #1d5ce0);
+	background: linear-gradient(to bottom, #5a9cf8, #1d5ce0);
+}
+.iewin-btns .wb-x {
+	background: #d8432a;
+	background: -webkit-linear-gradient(top, #f08a72, #c8361a);
+	background: linear-gradient(to bottom, #f08a72, #c8361a);
+}
+.iewin-btns a.wb:hover {
+	color: #fff;
+	text-decoration: none;
+	background: #4f8df0;
+}
+.iewin-menu {
+	padding: 2px 4px;
+	border-bottom: 1px solid #c2bfb5;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.iewin-menu span,
+.iewin-menu a {
+	display: inline-block;
+	padding: 1px 7px;
+	color: #000;
+	text-decoration: none;
+	cursor: default;
+}
+.iewin-menu a {
+	cursor: pointer;
+}
+.iewin-menu a:visited {
+	color: #000;
+}
+.iewin-menu a:hover {
+	color: #fff;
+	background: #316ac5;
+	text-decoration: none;
+}
+.iewin-tools {
+	padding: 3px 4px;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #c2bfb5;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.iewin-tools .tb {
+	display: inline-block;
+	height: 24px;
+	line-height: 22px;
+	padding: 0 6px 0 3px;
+	margin-right: 1px;
+	color: #000;
+	text-decoration: none;
+	border: 1px solid transparent;
+	vertical-align: middle;
+}
+.iewin-tools .tb-s {
+	padding-right: 3px;
+}
+.iewin-tools .tb:visited {
+	color: #000;
+}
+.iewin-tools .tb:hover {
+	border: 1px solid #c2bfb5;
+	border-color: #fff #aca899 #aca899 #fff;
+	background: #f4f3ee;
+	text-decoration: none;
+	color: #000;
+}
+.iewin-tools .tb:active {
+	border-color: #aca899 #fff #fff #aca899;
+}
+.tb-i {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	margin-right: 3px;
+	line-height: 20px;
+	text-align: center;
+	font-size: 13px;
+	color: #fff;
+	background: #3c9c3c;
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+	vertical-align: middle;
+}
+.tb-s .tb-i {
+	margin-right: 0;
+}
+.tb-fwd {
+	background: #7fb47f;
+}
+.tb-sep {
+	display: inline-block;
+	width: 0;
+	height: 22px;
+	margin: 0 4px;
+	border-left: 1px solid #aca899;
+	border-right: 1px solid #fff;
+	vertical-align: middle;
+}
+.iewin-addr {
+	padding: 3px 4px;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #aca899;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.iewin-addr .al {
+	display: inline-block;
+	width: 52px;
+	color: #444;
+	vertical-align: middle;
+}
+.iewin-addr .al-links {
+	width: auto;
+	margin-left: 6px;
+}
+.iewin-addr .af {
+	display: inline-block;
+	width: 70%;
+	width: calc(100% - 180px);
+	height: 22px;
+	line-height: 20px;
+	padding: 0 4px 0 2px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: #fff;
+	border: 1px solid #7f9db9;
+	font-family: Tahoma, "宋体", sans-serif;
+	vertical-align: middle;
+}
+.iewin-addr .af-ico {
+	width: 14px;
+	height: 14px;
+	font-size: 12px;
+	line-height: 13px;
+	margin-right: 4px;
+	border-width: 0;
+}
+.iewin-addr .go {
+	display: inline-block;
+	margin-left: 4px;
+	color: #000;
+	text-decoration: none;
+	vertical-align: middle;
+}
+.iewin-addr .go:visited {
+	color: #000;
+}
+.go-i {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+	margin-right: 3px;
+	text-align: center;
+	color: #fff;
+	background: #3c9c3c;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+}
+.iewin-view {
+	margin: 0 2px;
+	background: #fff;
+	border: 2px solid;
+	border-color: #808080 #fff #fff #808080;
+}
+.iewin-status {
+	height: 22px;
+	line-height: 20px;
+	padding: 2px 4px 0;
+	border-top: 1px solid #fff;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.iewin-status .st-main,
+.iewin-status .st-zone {
+	display: inline-block;
+	height: 18px;
+	line-height: 17px;
+	padding: 0 6px 0 2px;
+	border: 1px solid;
+	border-color: #aca899 #fff #fff #aca899;
+}
+.iewin-status .st-main {
+	width: 70%;
+	width: calc(100% - 140px);
+}
+.iewin-status .st-zone {
+	float: right;
+	width: 130px;
+}
+.st-i {
+	width: 14px;
+	height: 14px;
+	font-size: 11px;
+	line-height: 13px;
+	margin-right: 4px;
+	border-width: 0;
+}
+.st-globe {
+	color: #2d8bd6;
+	margin-right: 4px;
+}
+
+/* IE 信息栏 */
+.ie-notice {
+	padding: 4px 0;
+	font-size: 12px;
+	color: #000;
+	background: #ffffe1;
+	border: 0;
+	border-bottom: 1px solid #aca899;
+}
+.ie-notice a,
+.ie-notice a:visited {
+	color: #0000cc;
+}
+.ib-i {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 6px;
+	line-height: 14px;
+	text-align: center;
+	font: bold 11px/14px Georgia, serif;
+	color: #fff;
+	background: #2f6fcf;
+	-webkit-border-radius: 7px;
+	border-radius: 7px;
+}
+
+/* 站点头：2000 年代门户横幅 + 导航条 */
+.ie-header {
+	background: #1c4fa0;
+	background: -webkit-linear-gradient(top, #3a7bd5, #163f8c);
+	background: linear-gradient(to bottom, #3a7bd5, #163f8c);
+	border-bottom: 0;
+}
+.ie-header .wrap {
+	padding-top: 14px;
+	padding-bottom: 0;
+}
+.ie-brand,
+.ie-brand:visited {
+	float: none;
+	display: block;
+	padding-bottom: 10px;
+	color: #fff;
+	font: bold 24px/1.3 "Arial Black", "Microsoft YaHei", "黑体", sans-serif;
+	text-decoration: none;
+	text-shadow: 2px 2px 0 #0b2a63;
+}
+.ie-brand small {
+	color: #ffe27a;
+	font: 12px/1 "宋体", SimSun, sans-serif;
+	text-shadow: none;
+}
+.ie-nav {
+	float: none;
+	margin: 0 -16px;
+	padding: 0 16px;
+	height: 28px;
+	background: #e6e6e6;
+	background: -webkit-linear-gradient(top, #fdfdfd, #d9d9d9);
+	background: linear-gradient(to bottom, #fdfdfd, #d9d9d9);
+	border-top: 1px solid #0b2a63;
+	border-bottom: 1px solid #999;
+}
+.ie-nav a,
+.ie-nav a:visited {
+	padding: 0 14px;
+	line-height: 28px;
+	color: #003399;
+	font-weight: bold;
+	text-decoration: none;
+	border-right: 1px solid #c0c0c0;
+}
+.ie-nav a:hover,
+.ie-nav a.cur {
+	color: #fff;
+	background: #ff6600;
+	text-decoration: none;
+}
+.ie-main {
+	padding: 10px 0;
+	background: #fff;
+}
+
+/* 内容框：细边框 + 蓝色标题条 */
+.box {
+	padding: 10px 12px;
+	margin-bottom: 10px;
+	border: 1px solid #a5b6c8;
+	-webkit-border-radius: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #fff;
+}
+.box h3.t {
+	margin: -10px -12px 10px;
+	padding: 0 10px;
+	height: 24px;
+	line-height: 24px;
+	font-size: 12px;
+	color: #fff;
+	background: #2a62b8;
+	background: -webkit-linear-gradient(top, #5b8fd9, #2a62b8);
+	background: linear-gradient(to bottom, #5b8fd9, #2a62b8);
+	border-bottom: 1px solid #1d4a8f;
+}
+.post-item h2 {
+	font-size: 14px;
+}
+.post-item h2 a,
+.post-item h2 a:visited {
+	color: #003399;
+}
+.post-item h2 a:hover {
+	color: #ff3300;
+}
+.post-item .cover {
+	border: 1px solid #a5b6c8;
+	padding: 2px;
+	-webkit-border-radius: 0;
+	border-radius: 0;
+}
+.imeta,
+.imeta a {
+	color: #666;
+}
+.itag,
+.itag:visited {
+	color: #0000cc;
+	background: none;
+	border: 0;
+	-webkit-border-radius: 0;
+	border-radius: 0;
+	padding: 0 6px 0 0;
+	text-decoration: underline;
+}
+.pin-ie {
+	color: #fff;
+	background: #cc0000;
+	-webkit-border-radius: 0;
+	border-radius: 0;
+	font-size: 12px;
+}
+.ipager a,
+.ipager span {
+	-webkit-border-radius: 0;
+	border-radius: 0;
+	border: 1px solid;
+	border-color: #fff #808080 #808080 #fff;
+	background: #ece9d8;
+	color: #000;
+	text-decoration: none;
+}
+.ipager span.cur {
+	border-color: #808080 #fff #fff #808080;
+	background: #d4d0c8;
+	color: #000;
+	font-weight: bold;
+}
+.btn-ie,
+.btn-ie:visited {
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+	border: 1px solid #003c74;
+	background: #f4f3ee;
+	background: -webkit-linear-gradient(top, #fff, #ece9d8);
+	background: linear-gradient(to bottom, #fff, #ece9d8);
+	color: #000;
+	text-decoration: none;
+}
+.iprose {
+	font: 14px/1.8 "宋体", SimSun, Tahoma, "Microsoft YaHei", sans-serif;
+}
+.iprose h2 {
+	font-size: 16px;
+	color: #003399;
+	border-bottom: 2px solid #2a62b8;
+}
+.iprose h3 {
+	font-size: 14px;
+	color: #003399;
+}
+.iprose pre {
+	-webkit-border-radius: 0;
+	border-radius: 0;
+	background: #f8f8f8;
+	border: 1px solid #a5b6c8;
+	color: #000;
+	font: 12px/1.5 "Courier New", Courier, monospace;
+}
+.ie-footer {
+	padding: 12px 0;
+	background: #f0f0f0;
+	border-top: 2px solid #2a62b8;
+	color: #555;
+	font-size: 12px;
+	text-align: center;
+}
+.ie-footer .flinks a {
+	margin: 0 4px;
+}
+.ie-footer .best {
+	margin-top: 4px;
+	color: #999;
+}
+
+/* 手机：保留标题栏、地址栏和状态栏，收起菜单和工具栏 */
+@media (max-width: 640px) {
+	body {
+		padding: 0;
+	}
+	.iewin {
+		border-width: 0;
+		-webkit-border-radius: 0;
+		border-radius: 0;
+	}
+	.iewin-title {
+		-webkit-border-radius: 0;
+		border-radius: 0;
+	}
+	.iewin-menu,
+	.iewin-tools,
+	.iewin-addr .al,
+	.iewin-addr .go,
+	.ie-footer .best {
+		display: none;
+	}
+	.iewin-addr .af {
+		width: 100%;
+	}
+	.iewin-status .st-main {
+		width: 55%;
+	}
+	.iewin-status .st-zone {
+		width: 40%;
+	}
+	.ie-nav {
+		height: auto;
+	}
+}
