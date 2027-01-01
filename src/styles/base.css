@@ -2086,3 +2086,24 @@ html.search-open {
 .series-index small {
 	color: var(--ink-3);
 }
+
+/* 目录长标题换行显示，而不是被卡片边缘硬截断 */
+.toc li a {
+	white-space: normal;
+	overflow: visible;
+	align-items: flex-start;
+}
+/* 分类切换紧贴区块标题 */
+.posts > .cat-tabs {
+	margin-top: 0;
+}
+/* 手机上文章序号缩小，和置顶标记同行，不单独占一行 */
+@media (max-width: 47.99rem) {
+	.post-card__no {
+		font-size: 1.35rem;
+		line-height: 1;
+	}
+	.post-card {
+		gap: 0.35rem;
+	}
+}

@@ -491,3 +491,8 @@
 		transition: none;
 	}
 }
+
+/* 大标题的 g 下伸部不压住标语胶囊 */
+[data-theme="md3"] .intro__tag {
+	margin-top: 1.5rem;
+}
