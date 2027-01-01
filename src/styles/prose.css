@@ -375,3 +375,16 @@
 		background: var(--paper-2);
 	}
 }
+.prose .h-anchor[data-tip]::after {
+	content: " " attr(data-tip);
+	font-family: var(--sans, inherit);
+	font-size: 0.6em;
+	font-weight: 400;
+}
+.prose .h-anchor.copied::after {
+	content: " " attr(data-tip);
+}
+.prose .h-anchor.copy-failed {
+	opacity: 1;
+	color: var(--signal, #c00);
+}

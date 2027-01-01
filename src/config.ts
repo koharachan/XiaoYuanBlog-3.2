@@ -50,7 +50,6 @@ export const nav = [
 export const footerLinks = [
 	{ name: "jinao的小窝", url: "https://cn.jinao.wang/" },
 	{ name: "洛嗷呜の小站", url: "https://luoaowoo.cn/" },
-	{ name: "和女生聊天话题", url: "https://www.lee8.com/" },
 ];
 
 /** 友链页展示的朋友们 */
@@ -133,8 +132,6 @@ export const sponsor = {
 		{ name: "Gate.io", qr: "/assets/images/QrCode/gate.png", note: "站内转账 0 手续费" },
 		{ name: "OKX", qr: "/assets/images/QrCode/okx.png", note: "站内转账 0 手续费" },
 	],
-	sponsors: [
-		{ name: "夏叶", amount: "¥50", date: "2025-10-01", message: "感谢分享！" },
-		{ name: "匿名用户", amount: "¥20", date: "2025-10-01" },
-	],
+	// 真实赞助者写在这里，例如 { name: "某人", amount: "¥50", date: "2027-01-01", message: "感谢分享！" }
+	sponsors: [] as { name: string; amount: string; date: string; message?: string }[],
 };
