@@ -50,17 +50,42 @@ $$("[data-set-theme]").forEach((b) =>
 	),
 );
 
+/* ---------- 返回键关闭弹层（安卓手势/返回键、浏览器后退） ---------- */
+const overlayStack: (() => void)[] = [];
+let skipPop = 0;
+function pushOverlay(close: () => void) {
+	overlayStack.push(close);
+	history.pushState({ overlay: true }, "");
+}
+/** 弹层被按钮/遮罩/Esc 关掉时，把之前压入的那条历史记录也退掉 */
+function overlayClosed(close: () => void) {
+	const i = overlayStack.indexOf(close);
+	if (i < 0) return;
+	overlayStack.splice(i, 1);
+	skipPop++;
+	history.back();
+}
+addEventListener("popstate", () => {
+	if (skipPop) {
+		skipPop--;
+		return;
+	}
+	overlayStack.pop()?.();
+});
+
 /* ---------- menus / drawer ---------- */
 function armMotion(el: Element | null, ms = 240) {
 	if (!el) return;
 	el.classList.add("is-moving");
 	window.setTimeout(() => el.classList.remove("is-moving"), ms);
 }
-function closeMenus(except?: Element | null) {
+function closeMenus(except?: Element | null, refocus = false) {
 	$$("[data-menu]").forEach((m) => {
 		if (m === except || m.getAttribute("data-open") !== "true") return;
 		m.setAttribute("data-open", "false");
-		$("button", m)?.setAttribute("aria-expanded", "false");
+		const btn = $<HTMLButtonElement>("button", m);
+		btn?.setAttribute("aria-expanded", "false");
+		if (refocus && m.contains(document.activeElement)) btn?.focus();
 		armMotion(m);
 	});
 }
@@ -77,6 +102,8 @@ $$("[data-menu]").forEach((m) => {
 });
 const drawer = $("#drawer");
 const burger = $("#burger");
+const closeDrawer = () => setDrawer(false);
+let drawerScrollY = 0;
 function setDrawer(open: boolean) {
 	if (!drawer) return;
 	const next = open ? "true" : "false";
@@ -84,7 +111,20 @@ function setDrawer(open: boolean) {
 	drawer.setAttribute("data-open", next);
 	burger?.setAttribute("aria-expanded", next);
 	armMotion(drawer);
+	if (open) {
+		drawerScrollY = scrollY;
+		pushOverlay(closeDrawer);
+	} else overlayClosed(closeDrawer);
 }
+// 菜单打开后一滑页面就收起，而不是浮在正文上跟着走
+addEventListener(
+	"scroll",
+	() => {
+		if (drawer?.getAttribute("data-open") === "true" && Math.abs(scrollY - drawerScrollY) > 24)
+			setDrawer(false);
+	},
+	{ passive: true },
+);
 burger?.addEventListener("click", (e) => {
 	e.stopPropagation();
 	setDrawer(drawer?.getAttribute("data-open") !== "true");
@@ -100,8 +140,11 @@ document.addEventListener("keydown", (e) => {
 		closeSearch();
 		return;
 	}
-	closeMenus();
-	setDrawer(false);
+	closeMenus(null, true);
+	if (drawer?.getAttribute("data-open") === "true") {
+		setDrawer(false);
+		burger?.focus();
+	}
 });
 
 /* ---------- press feedback: controls sink into their hard shadow ---------- */
@@ -270,11 +313,23 @@ function unlockPage() {
 function markSearchShown() {
 	dialog?.classList.add("is-shown");
 }
+let searchOpener: HTMLElement | null = null;
 function openSearch() {
 	if (!dialog || dialog.open) {
 		input?.focus();
 		return;
 	}
+	searchOpener = document.activeElement as HTMLElement | null;
+	closeMenus();
+	const di = overlayStack.indexOf(closeDrawer);
+	if (di >= 0) {
+		// 从手机菜单里点搜索：沿用菜单那条历史记录，避免后退两次
+		overlayStack.splice(di, 1);
+		drawer?.setAttribute("data-open", "false");
+		burger?.setAttribute("aria-expanded", "false");
+		overlayStack.push(closeSearch);
+		searchOpener = burger;
+	} else pushOverlay(closeSearch);
 	dialog.classList.remove("is-closing", "is-shown");
 	lockPage();
 	if (typeof dialog.showModal === "function") dialog.showModal();
@@ -301,6 +356,9 @@ function finishClose() {
 	if (dialog.open && typeof dialog.close === "function") dialog.close();
 	else dialog.removeAttribute("open");
 	unlockPage();
+	overlayClosed(closeSearch);
+	searchOpener?.focus?.({ preventScroll: true });
+	searchOpener = null;
 }
 function closeSearch() {
 	if (!dialog?.open) return;
@@ -422,9 +480,20 @@ input?.addEventListener("keydown", (e) => {
 			(sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
 		items.forEach((a, i) => a.setAttribute("aria-selected", String(i === sel)));
 		items[sel].scrollIntoView({ block: "nearest" });
-	} else if (e.key === "Enter" && sel >= 0) {
-		location.href = (items[sel] as HTMLAnchorElement).href;
+	} else if (e.key === "Enter") {
+		// 没用方向键选也能回车直接打开第一条
+		e.preventDefault();
+		location.href = (items[Math.max(sel, 0)] as HTMLAnchorElement).href;
 	}
+});
+results?.addEventListener("pointermove", (e) => {
+	const a = (e.target as Element).closest("a");
+	if (!a || !results) return;
+	const items = $$("a", results);
+	const i = items.indexOf(a);
+	if (i === sel) return;
+	sel = i;
+	items.forEach((x, j) => x.setAttribute("aria-selected", String(j === sel)));
 });
 
 /* ---------- code copy ---------- */
@@ -537,6 +606,8 @@ document.addEventListener("click", (e) => {
 		".prose img, .article__cover img",
 	);
 	if (!img || (e.target as Element).closest("a")) return;
+	// 小图标、徽章之类的就不弹大图了
+	if (img.naturalWidth && img.naturalWidth < 160) return;
 	const box = document.createElement("div");
 	box.className = "lightbox";
 	box.setAttribute("role", "dialog");
@@ -554,6 +625,8 @@ document.addEventListener("click", (e) => {
 			gone = true;
 			box.remove();
 			document.removeEventListener("keydown", onKey);
+			document.documentElement.style.overflow = "";
+			overlayClosed(close);
 		};
 		if (reduceMotion) {
 			remove();
@@ -566,10 +639,20 @@ document.addEventListener("click", (e) => {
 		window.setTimeout(remove, 160);
 	};
 	const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && close();
+	box.setAttribute("aria-label", "查看大图，点击任意处或按返回键关闭");
 	box.addEventListener("click", close);
 	document.addEventListener("keydown", onKey);
+	document.documentElement.style.overflow = "hidden";
 	document.body.appendChild(box);
+	pushOverlay(close);
 });
+
+/* ---------- 手机目录：点了某一节就收起 ---------- */
+$$<HTMLDetailsElement>("details.toc-m").forEach((d) =>
+	d.addEventListener("click", (e) => {
+		if ((e.target as Element).closest("a[href^='#']")) d.open = false;
+	}),
+);
 
 /* ---------- TOC highlight ---------- */
 const tocLinks = $$<HTMLAnchorElement>(".toc a[href^='#']");
@@ -637,13 +720,14 @@ $$<HTMLHeadingElement>(".prose h2[id], .prose h3[id], .prose h4[id]").forEach((h
 		const url = `${location.origin}${location.pathname}#${h.id}`;
 		history.replaceState(null, "", `#${h.id}`);
 		h.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-		navigator.clipboard?.writeText(url).then(
-			() => {
-				a.classList.add("copied");
-				setTimeout(() => a.classList.remove("copied"), 1600);
-			},
-			() => {},
-		);
+		copyText(url).then((ok) => {
+			a.classList.add(ok ? "copied" : "copy-failed");
+			a.dataset.tip = ok ? "链接已复制" : "复制失败，地址栏里已经是这一节的链接";
+			setTimeout(() => {
+				a.classList.remove("copied", "copy-failed");
+				delete a.dataset.tip;
+			}, ok ? 1600 : 3500);
+		});
 	});
 	h.appendChild(a);
 });
@@ -679,16 +763,14 @@ $("#share")?.addEventListener("click", async (e) => {
 			await navigator.share(data);
 		} catch {}
 	} else {
-		try {
-			await navigator.clipboard.writeText(location.href);
-			const old = btn.innerHTML;
-			btn.textContent = "链接已复制";
-			btn.classList.add("is-copied");
-			setTimeout(() => {
-				btn.innerHTML = old;
-				btn.classList.remove("is-copied");
-			}, 1500);
-		} catch {}
+		const ok = await copyText(location.href);
+		const old = btn.innerHTML;
+		btn.textContent = ok ? "链接已复制" : "复制失败，请从地址栏复制";
+		btn.classList.add(ok ? "is-copied" : "is-failed");
+		setTimeout(() => {
+			btn.innerHTML = old;
+			btn.classList.remove("is-copied", "is-failed");
+		}, ok ? 1500 : 3500);
 	}
 });
 

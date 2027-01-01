@@ -2107,3 +2107,7 @@ html.search-open {
 		gap: 0.35rem;
 	}
 }
+.btn.is-failed {
+	background: var(--flag);
+	color: var(--flag-ink);
+}
