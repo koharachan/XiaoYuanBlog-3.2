@@ -456,16 +456,6 @@ kbd {
 	letter-spacing: -0.04em;
 	line-height: 1;
 }
-.brand span::before {
-	content: "";
-	display: inline-block;
-	width: 0.7em;
-	height: 0.7em;
-	margin-right: 0.45rem;
-	background: var(--signal);
-	border: var(--bw-thin) solid var(--ink);
-	vertical-align: -0.02em;
-}
 .brand small {
 	font-family: var(--mono);
 	font-size: 0.72rem;

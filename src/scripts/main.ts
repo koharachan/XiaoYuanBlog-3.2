@@ -4,7 +4,7 @@
  * 视觉为瑞士国际主义 + 新野兽派：纯 CSS 的粗边框与硬投影，不再加载液态玻璃脚本。
  */
 
-type Theme = "neon" | "cloud";
+type Theme = "neon" | "cloud" | "md3";
 const html = document.documentElement;
 const $ = <T extends Element = HTMLElement>(
 	sel: string,
@@ -17,7 +17,8 @@ const $$ = <T extends Element = HTMLElement>(
 
 /* ---------- theme ---------- */
 function currentTheme(): Theme {
-	return html.dataset.theme === "cloud" ? "cloud" : "neon";
+	const t = html.dataset.theme;
+	return t === "cloud" || t === "md3" ? t : "neon";
 }
 function setTheme(t: Theme) {
 	html.dataset.theme = t;
@@ -32,7 +33,7 @@ function setTheme(t: Theme) {
 	);
 	$("meta[name=theme-color]")?.setAttribute(
 		"content",
-		t === "cloud" ? "#f5f3ee" : "#0b0b0b",
+		t === "cloud" ? "#f5f3ee" : t === "md3" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "#141218" : "#fef7ff") : "#0b0b0b",
 	);
 	syncGiscusTheme();
 }
@@ -629,7 +630,8 @@ $("#share")?.addEventListener("click", async (e) => {
 /* ---------- giscus (lazy) ---------- */
 const comments = $("#comments");
 function giscusTheme() {
-	return currentTheme() === "cloud" ? "light" : "transparent_dark";
+	const t = currentTheme();
+	return t === "cloud" ? "light" : t === "md3" ? "preferred_color_scheme" : "transparent_dark";
 }
 function syncGiscusTheme() {
 	const frame = $<HTMLIFrameElement>("iframe.giscus-frame");

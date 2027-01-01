@@ -51,7 +51,6 @@ export const footerLinks = [
 	{ name: "jinao的小窝", url: "https://cn.jinao.wang/" },
 	{ name: "洛嗷呜の小站", url: "https://luoaowoo.cn/" },
 	{ name: "和女生聊天话题", url: "https://www.lee8.com/" },
-	{ name: "魔域游戏", url: "https://weibo.com/ttarticle/p/show?id=2309405333861231099934" },
 ];
 
 /** 友链页展示的朋友们 */
