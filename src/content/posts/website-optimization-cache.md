@@ -3,7 +3,7 @@ title: 网站优化 -01 缓存
 published: 2025-02-21
 updated: 2025-04-01
 draft: false
-description: 
+description: "给 Halo 站点做反向代理缓存：只缓存首页，排除 /upload、/actuator 等路径，以及配置后页面打不开时如何用开发者工具找出不能缓存的目录。"
 image: /upload/image-wiht.jpg
 tags: ["网站", "CDN", "教程"]
 category: "运维与建站"

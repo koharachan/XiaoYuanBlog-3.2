@@ -3,7 +3,7 @@ title: C++实践：班级随机点名软件
 published: 2025-11-21
 updated: 2025-12-20
 draft: false
-description: 
+description: "老师让在班级电脑上弄个随机点名，于是用 C++ 写了一个读取名单、随机抽人的控制台点名程序，附完整代码和运行截图。"
 image: /upload/image-LIRH-MWbk-yfre-cxiB.jpg
 tags: ["编程", "日常"]
 category: "折腾与开发"

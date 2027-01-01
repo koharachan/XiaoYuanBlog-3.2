@@ -156,3 +156,6 @@ cache/
 package/
 .obsidian/
 pnpm-lock.yaml
+
+# generated share cards (scripts/og-images.mjs)
+public/og/

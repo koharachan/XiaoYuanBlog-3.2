@@ -3,9 +3,10 @@ import Glass from "@/components/Glass.astro";
 import Sidebar from "@/components/Sidebar.astro";
 import Timeline from "@/components/Timeline.astro";
 import Base from "@/layouts/Base.astro";
-import { getPosts } from "@/lib/posts";
+import { getAllSeries, getPosts } from "@/lib/posts";
 
 const posts = await getPosts();
+const series = await getAllSeries();
 ---
 <Base title="归档" description={`全部 ${posts.length} 篇文章，按年份排列。`}>
 	<div class="layout">
@@ -14,6 +15,14 @@ const posts = await getPosts();
 				<h1>归档</h1>
 				<p>共 {posts.length} 篇文章。按分类或标签筛选请点右侧，或按 <kbd>/</kbd> 搜索。</p>
 			</div>
+			{series.length > 0 && (
+				<div class="series-index">
+					<h2>系列</h2>
+					<ul>
+						{series.map((s) => (<li><a href={s.url}>{s.name}</a> <small>{s.posts.length} 篇</small></li>))}
+					</ul>
+				</div>
+			)}
 			<Timeline posts={posts} />
 		</Glass>
 		<aside class="side"><Sidebar allTags /></aside>

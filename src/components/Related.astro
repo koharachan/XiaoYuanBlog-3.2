@@ -1,0 +1,24 @@
+---
+import { fmtDate, getRelated, type Post } from "@/lib/posts";
+import Glass from "./Glass.astro";
+
+interface Props {
+	post: Post;
+}
+const related = await getRelated(Astro.props.post);
+---
+{related.length > 0 && (
+	<section class="related" aria-labelledby="related-title">
+		<h2 class="section-head" id="related-title"><span class="section-head__no">→</span>相关文章</h2>
+		<div class="related__grid">
+			{related.map((p, i) => (
+				<a href={p.url}>
+					<Glass class="card card--glow related__item reveal" style={`--i:${i}`}>
+						<small>{fmtDate(p.published)} · {p.category}</small>
+						<span>{p.title}</span>
+					</Glass>
+				</a>
+			))}
+		</div>
+	</section>
+)}

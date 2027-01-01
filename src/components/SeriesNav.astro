@@ -1,5 +1,5 @@
 ---
-import { getSeries, type Post } from "@/lib/posts";
+import { getSeries, type Post, seriesUrl } from "@/lib/posts";
 
 interface Props {
 	post: Post;
@@ -10,7 +10,7 @@ const idx = list.findIndex((p) => p.slug === post.slug);
 ---
 {list.length > 1 && (
 	<nav class="series" aria-label={`系列：${post.series}`}>
-		<p class="series__head">系列「{post.series}」· 第 {idx + 1} / {list.length} 篇</p>
+		<p class="series__head">系列<a href={seriesUrl(post.series)}>「{post.series}」</a>· 第 {idx + 1} / {list.length} 篇</p>
 		<ol class="series__list">
 			{list.map((p) => (
 				<li>

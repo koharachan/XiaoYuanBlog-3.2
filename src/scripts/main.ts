@@ -536,6 +536,52 @@ if (tocLinks.length && "IntersectionObserver" in window) {
 	map.forEach((_, h) => io.observe(h));
 }
 
+/* ---------- reading progress ---------- */
+const progress = $(".read-progress span");
+const article = $(".article__body");
+if (progress && article) {
+	let queued = false;
+	const update = () => {
+		queued = false;
+		const r = article.getBoundingClientRect();
+		const total = r.height - innerHeight;
+		const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+		progress.style.setProperty("--p", p.toFixed(4));
+	};
+	const onScroll = () => {
+		if (!queued) {
+			queued = true;
+			requestAnimationFrame(update);
+		}
+	};
+	addEventListener("scroll", onScroll, { passive: true });
+	addEventListener("resize", onScroll, { passive: true });
+	update();
+}
+
+/* ---------- heading anchors ---------- */
+$$<HTMLHeadingElement>(".prose h2[id], .prose h3[id], .prose h4[id]").forEach((h) => {
+	const a = document.createElement("a");
+	a.className = "h-anchor";
+	a.href = `#${h.id}`;
+	a.textContent = "#";
+	a.setAttribute("aria-label", `复制「${h.textContent?.trim() ?? ""}」这一节的链接`);
+	a.addEventListener("click", (e) => {
+		e.preventDefault();
+		const url = `${location.origin}${location.pathname}#${h.id}`;
+		history.replaceState(null, "", `#${h.id}`);
+		h.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+		navigator.clipboard?.writeText(url).then(
+			() => {
+				a.classList.add("copied");
+				setTimeout(() => a.classList.remove("copied"), 1600);
+			},
+			() => {},
+		);
+	});
+	h.appendChild(a);
+});
+
 /* ---------- back to top ---------- */
 const totop = $("#totop");
 if (totop) {

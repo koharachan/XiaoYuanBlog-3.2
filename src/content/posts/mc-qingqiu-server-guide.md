@@ -3,7 +3,7 @@ title: 我的世界清秋服务器进服教程
 published: 2025-08-14
 updated: 2025-09-20
 draft: false
-description: 
+description: "我的世界清秋服务器的进服教程，按手机（安卓各版本、iOS）和电脑分系统说明怎么下载客户端、加入服务器。"
 image: /upload/image-FNRg.jpg
 tags: ["Minecraft", "服务器", "教程"]
 category: "运维与建站"

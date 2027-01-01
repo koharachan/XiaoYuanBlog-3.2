@@ -1,10 +1,11 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { author, site } from "@/config";
-import { excerpt, getPosts } from "@/lib/posts";
+import { excerpt, getListedPosts } from "@/lib/posts";
 
 export async function GET(context: APIContext) {
-	const posts = await getPosts();
+	// 和首页一致：不推送 unlisted（原「内版」）文章
+	const posts = await getListedPosts();
 	return rss({
 		title: site.title,
 		description: site.description,

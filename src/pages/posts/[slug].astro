@@ -1,9 +1,11 @@
 ---
+import { existsSync } from "node:fs";
 import { render } from "astro:content";
 import Glass from "@/components/Glass.astro";
 import Icon from "@/components/Icon.astro";
 import Meta from "@/components/Meta.astro";
 import SeriesNav from "@/components/SeriesNav.astro";
+import Related from "@/components/Related.astro";
 import Toc from "@/components/Toc.astro";
 import { author, giscus, license, site } from "@/config";
 import Base from "@/layouts/Base.astro";
@@ -25,6 +27,9 @@ const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 4);
 const srcAuthor = post.entry.data.author?.trim();
 const isRepost = !!post.entry.data.sourceLink;
 
+// 没配图的文章用构建前生成的分享卡片（scripts/og-images.mjs → public/og/）
+const shareImage = post.image || (existsSync(`public/og/${post.slug}.png`) ? `/og/${post.slug}.png` : undefined);
+
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "BlogPosting",
@@ -34,12 +39,13 @@ const jsonLd = {
 	datePublished: post.published.toISOString(),
 	dateModified: lastDate.toISOString(),
 	author: { "@type": "Person", name: author.name, url: site.url },
-	image: post.image ? new URL(post.image, site.url).href : undefined,
+	image: shareImage ? new URL(shareImage, site.url).href : undefined,
 	mainEntityOfPage: new URL(post.url, site.url).href,
 };
 ---
-<Base title={post.title} description={post.description || post.title} image={post.image || undefined} type="article">
+<Base title={post.title} description={post.description || post.title} image={shareImage} type="article">
 	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	<div class="read-progress" aria-hidden="true"><span></span></div>
 	<div class:list={["layout", { "layout--wide": !hasToc }]}>
 		<article>
 			<Glass quiet class="card article__head reveal" variant="reading">
@@ -98,6 +104,8 @@ const jsonLd = {
 					<a class="next" href={`/posts/${post.next.slug}/`} rel="next"><Glass class="card card--glow reveal" style="--i:2"><small>下一篇 →</small><span>{post.next.title}</span></Glass></a>
 				)}
 			</nav>
+
+			<Related post={post} />
 
 			{post.entry.data.comment && (
 				<Glass

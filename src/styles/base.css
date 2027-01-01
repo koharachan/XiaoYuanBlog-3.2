@@ -1997,3 +1997,102 @@ html.search-open {
 .series__list [aria-current] {
 	font-weight: 800;
 }
+
+/* 首页 / 分类页：分类切换 */
+.cat-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1rem 0 0.25rem;
+}
+.cat-tabs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 36px;
+	padding: 0 0.8rem;
+	font-size: 0.85rem;
+	font-weight: 800;
+	color: var(--ink);
+	background: var(--paper-2);
+	border: var(--bw-thin) solid var(--ink);
+	box-shadow: 2px 2px 0 0 var(--shadow-c);
+	text-decoration: none;
+}
+.cat-tabs a small {
+	font-family: var(--mono);
+	font-weight: 500;
+	opacity: 0.7;
+}
+.cat-tabs a:hover,
+.cat-tabs a[aria-current="page"] {
+	color: var(--flag-ink);
+	background: var(--flag);
+}
+@media (pointer: coarse) {
+	.cat-tabs a {
+		min-height: 44px;
+	}
+}
+
+/* 文章页：相关文章 */
+.related {
+	margin-top: 2rem;
+}
+.related__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1rem;
+	margin-top: 1rem;
+}
+.related__grid > a {
+	color: inherit;
+	text-decoration: none;
+}
+.related__item {
+	display: grid;
+	gap: 0.4rem;
+	height: 100%;
+	padding: 1rem 1.1rem;
+}
+.related__item small {
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	color: var(--ink-3);
+}
+.related__item span {
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+/* 文章页：阅读进度条 */
+.read-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 60;
+	height: 4px;
+	pointer-events: none;
+}
+.read-progress span {
+	display: block;
+	height: 100%;
+	background: var(--signal);
+	transform: scaleX(var(--p, 0));
+	transform-origin: 0 50%;
+}
+
+/* 归档页：系列索引 */
+.series-index {
+	margin: 0 0 1.5rem;
+}
+.series-index h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1rem;
+}
+.series-index ul {
+	margin: 0;
+	padding-left: 1.2rem;
+}
+.series-index small {
+	color: var(--ink-3);
+}

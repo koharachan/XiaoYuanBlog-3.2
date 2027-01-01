@@ -3,7 +3,7 @@ title: docker纯命令行部署网站
 published: 2025-04-03
 updated: 2025-04-04
 draft: false
-description: 
+description: "不用面板，只靠 docker 命令行拉取并运行 Nginx 容器部署网站，逐个解释端口映射、挂载等参数的含义。"
 image: /upload/image-nhAz.jpg
 tags: ["网站", "服务器", "教程"]
 category: "运维与建站"

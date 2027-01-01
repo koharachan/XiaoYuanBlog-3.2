@@ -1,12 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
+import CategoryTabs from "@/components/CategoryTabs.astro";
 import Glass from "@/components/Glass.astro";
 import Pagination from "@/components/Pagination.astro";
 import PostCard from "@/components/PostCard.astro";
 import Sidebar from "@/components/Sidebar.astro";
 import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
-import { getListedPosts, getPosts, getTags } from "@/lib/posts";
+import { getListedPosts, getPosts } from "@/lib/posts";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const posts = await getListedPosts();
@@ -14,7 +15,10 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-const [posts, tags] = await Promise.all([getPosts(), getTags()]);
+// 英文译本不重复计数
+const posts = (await getPosts()).filter((p) => p.entry.data.lang !== "en");
+const totalWords = posts.reduce((n, p) => n + p.words, 0);
+const wordsLabel = totalWords >= 10000 ? `${(totalWords / 10000).toFixed(1)}` : String(totalWords);
 const days = Math.floor(
 	(Date.now() - new Date(site.startDate).getTime()) / 86400000,
 );
@@ -29,7 +33,7 @@ const isFirst = page.currentPage === 1;
 			<p class="intro__desc">{site.description}</p>
 			<ul class="intro__stats">
 				<li><b>{posts.length}</b><span>篇文章</span></li>
-				<li><b>{tags.length}</b><span>个标签</span></li>
+				<li><b>{wordsLabel}</b><span>{totalWords >= 10000 ? "万字" : "字"}</span></li>
 				<li><b>{days}</b><span>开站天数</span></li>
 			</ul>
 		</Glass>
@@ -37,6 +41,7 @@ const isFirst = page.currentPage === 1;
 	<div class="layout">
 		<section class="posts" aria-labelledby="posts-title">
 			<h2 class="section-head" id="posts-title"><span class="section-head__no">01</span>{isFirst ? "最新文章" : `文章 · 第 ${page.currentPage} 页`}<small>{page.start + 1}–{page.end + 1} / {page.total}</small></h2>
+			<CategoryTabs />
 			{page.data.map((post, i) => (<PostCard post={post} index={i} num={page.start + i + 1} eager={i < 2} />))}
 			<Pagination current={page.currentPage} total={page.lastPage} href={(n) => (n === 1 ? "/" : `/${n}/`)} />
 		</section>
