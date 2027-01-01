@@ -188,7 +188,15 @@
 [data-theme="cloud"] .prose pre.astro-code {
 	background-color: var(--code-bg) !important;
 }
-.prose pre[data-lang]::before {
+.prose .code-block {
+	position: relative;
+	margin: 1.6em 0;
+}
+.prose .code-block > pre {
+	margin: 0;
+}
+.prose .code-block[data-lang]::before {
+	z-index: 1;
 	content: attr(data-lang);
 	position: absolute;
 	top: 0;
@@ -205,6 +213,7 @@
 }
 .copy-btn {
 	position: absolute;
+	z-index: 2;
 	top: 0;
 	right: 0;
 	width: 2.25rem;
@@ -227,6 +236,31 @@
 }
 .copy-btn.ok svg {
 	animation: rise-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.copy-btn.fail {
+	background: var(--flag);
+	color: var(--flag-ink);
+}
+.copy-status {
+	position: absolute;
+	z-index: 2;
+	top: calc(2.25rem + 0.35rem);
+	right: 0;
+	max-width: min(22rem, calc(100% - 1rem));
+	padding: 0.35rem 0.6rem;
+	border: var(--bw-thin) solid var(--ink);
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 0.78rem;
+	line-height: 1.4;
+	opacity: 0;
+	transform: translateY(-4px);
+	transition: opacity 0.15s, transform 0.15s;
+	pointer-events: none;
+}
+.code-block.show-status .copy-status {
+	opacity: 1;
+	transform: none;
 }
 .copy-btn svg {
 	width: 0.95rem;

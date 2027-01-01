@@ -432,38 +432,103 @@ const copyIcon =
 	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const okIcon =
 	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>';
+const failIcon =
+	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+async function copyText(text: string): Promise<boolean> {
+	if (!text) return false;
+	try {
+		if (navigator.clipboard && window.isSecureContext) {
+			await navigator.clipboard.writeText(text);
+			return true;
+		}
+	} catch {
+		/* 落到下面的兼容写法 */
+	}
+	const ta = document.createElement("textarea");
+	ta.value = text;
+	ta.setAttribute("readonly", "");
+	ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+	document.body.appendChild(ta);
+	ta.select();
+	let ok = false;
+	try {
+		const legacyCopy = (
+			document as unknown as { execCommand?: (command: string) => boolean }
+		).execCommand;
+		ok = legacyCopy?.call(document, "copy") ?? false;
+	} catch {
+		ok = false;
+	}
+	ta.remove();
+	return ok;
+}
+
+/** 复制失败时把代码选中，用户直接 Ctrl/⌘+C 就行 */
+function selectCode(code: Element) {
+	const sel = window.getSelection();
+	if (!sel) return;
+	const range = document.createRange();
+	range.selectNodeContents(code);
+	sel.removeAllRanges();
+	sel.addRange(range);
+}
+
 $$("pre.astro-code").forEach((pre) => {
+	// 按钮和语言标签放在外层容器里，横向滚动代码时它们不跟着走
+	const wrap = document.createElement("div");
+	wrap.className = "code-block";
+	pre.parentNode?.insertBefore(wrap, pre);
+	wrap.appendChild(pre);
+
+	const lang = pre.getAttribute("data-language");
+	if (lang && lang !== "plaintext" && lang !== "text")
+		wrap.setAttribute("data-lang", lang);
+
 	const btn = document.createElement("button");
 	btn.className = "copy-btn";
 	btn.type = "button";
 	btn.setAttribute("aria-label", "复制代码");
+	btn.title = "复制代码";
 	btn.innerHTML = copyIcon;
-	btn.addEventListener("click", async () => {
-		const code = $("code", pre)?.textContent ?? "";
-		try {
-			await navigator.clipboard.writeText(code);
-		} catch {
-			const ta = document.createElement("textarea");
-			ta.value = code;
-			document.body.appendChild(ta);
-			ta.select();
-			const legacyCopy = (
-				document as unknown as { execCommand?: (command: string) => boolean }
-			).execCommand;
-			legacyCopy?.call(document, "copy");
-			ta.remove();
-		}
-		btn.innerHTML = okIcon;
-		btn.classList.add("ok");
-		setTimeout(() => {
+
+	const status = document.createElement("span");
+	status.className = "copy-status";
+	status.setAttribute("role", "status");
+	status.setAttribute("aria-live", "polite");
+
+	let timer: number | undefined;
+	const reset = (ms: number) => {
+		window.clearTimeout(timer);
+		timer = window.setTimeout(() => {
 			btn.innerHTML = copyIcon;
-			btn.classList.remove("ok");
-		}, 1600);
+			btn.classList.remove("ok", "fail");
+			btn.setAttribute("aria-label", "复制代码");
+			status.textContent = "";
+			wrap.classList.remove("show-status");
+		}, ms);
+	};
+
+	btn.addEventListener("click", async () => {
+		const code = $("code", pre);
+		const ok = await copyText(code?.textContent ?? "");
+		btn.classList.toggle("ok", ok);
+		btn.classList.toggle("fail", !ok);
+		btn.innerHTML = ok ? okIcon : failIcon;
+		if (ok) {
+			btn.setAttribute("aria-label", "已复制");
+			status.textContent = "已复制";
+			wrap.classList.add("show-status");
+			reset(1600);
+		} else {
+			if (code) selectCode(code);
+			btn.setAttribute("aria-label", "复制失败");
+			status.textContent = "复制失败，已帮你选中代码，按 Ctrl+C（Mac 上 ⌘+C）手动复制";
+			wrap.classList.add("show-status");
+			reset(5000);
+		}
 	});
-	pre.appendChild(btn);
-	const lang = pre.getAttribute("data-language");
-	if (lang && lang !== "plaintext" && lang !== "text")
-		pre.setAttribute("data-lang", lang);
+	wrap.append(btn, status);
 });
 
 /* ---------- lightbox ---------- */
